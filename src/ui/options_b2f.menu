@@ -1,0 +1,1364 @@
+#include "ui/menudef.h"
+
+// Options XY position (for handy development)
+#define B2F_OPTION1			0 0
+#define B2F_OPTION2			0 15
+#define B2F_OPTION3			0 30
+#define B2F_OPTION4			0 45
+#define B2F_OPTION5			0 60
+#define B2F_OPTION6			0 75
+#define B2F_OPTION7			0 90
+#define B2F_OPTION8			0 105
+#define B2F_OPTION9			0 120
+#define B2F_OPTION10			0 135
+#define B2F_OPTION11			0 150
+#define B2F_OPTION12			0 165
+#define B2F_OPTION13			0 180
+#define B2F_OPTION14			0 195
+#define B2F_OPTION15			0 210
+//#define B2F_OPTION16			0 225
+//#define B2F_OPTION17			0 240
+//#define B2F_OPTION18			0 255
+//#define B2F_OPTION19			0 270
+//#define B2F_OPTION20			0 285
+
+#define B2F_RESTORE_SETTINGS		50 430
+#define GAME_RESTORE_SETTINGS		225 430
+
+#define OPTIONS_CONTROL_GREYCOLOR	0.4 0.4 0.4 1
+
+// Back2Fronts options menu
+{
+menuDef
+{
+	name options_b2f
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE					// Size and position of the menu
+	focusColor GLOBAL_FOCUSED_COLOR							// Menu focus color for text and items
+	soundloop ""
+	onOpen
+	{
+		uiScript loadControls
+		uiScript getLanguage;
+		setdvar ui_background_gradient_show "1";
+		hide b2fdefaultspopup;
+		hide gamedefaultspopup;
+		show grpControls;
+	}
+	onClose
+	{
+	}
+	onESC
+	{
+		close options_menu;
+	}
+
+	// Back2Fronts logos
+	itemDef
+	{
+		name back2fronts_options
+		group grpControls
+		visible			1
+		rect			80 60 256 64					// Original: 512 128
+		origin			0 0
+		style			WINDOW_STYLE_SHADER
+		background		"logoback2fronts"
+		decoration
+	}
+
+	// Back2Fronts options header
+	itemDef
+	{
+		name back2fronts_options
+		group grpControls
+		type			ITEM_TYPE_TEXT
+		origin			HEADER_ORIGIN
+		forecolor		1 1 1 1
+		text			"@B2FMENU_OPTIONS"
+		textfont		UI_FONT_NORMAL
+		textscale		HEADER_SIZE
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts music
+	itemDef
+	{
+		name back2fronts_music
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_MUSIC"
+		rect		B2F_OPTION1 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_music
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_music"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0}
+		rect		B2F_OPTION1 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+			action
+			{
+				play "mouse_click";
+				// zzz_b2f_weapon_fix: options.menu starts the menu music when you leave the options
+				setdvar ui_b2f_music_changed "1";
+			}
+	}
+
+	// Back2Fronts brass
+	itemDef
+	{
+		name back2fronts_brass
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_BRASS"
+		rect		B2F_OPTION2 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_brass
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_brass"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION2 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts ally names
+	itemDef
+	{
+		name back2fronts_ally_names
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_ALLY_NAMES"
+		rect		B2F_OPTION3 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_ally_names
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_names"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION3 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+			action { play "mouse_click"; }
+	}
+
+	// Back2Fronts FPS
+	itemDef
+	{
+		name back2fronts_fps
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FPS"
+		rect		B2F_OPTION4 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_fps
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawFPS"
+		dvarStrList { "@B2FMENU_NONE" Off "@B2FMENU_FPS_SIMPLE" Simple "@B2FMENU_FPS_VERBOSE" Verbose "@B2FMENU_FPS_TIME" Time}
+		rect		B2F_OPTION4 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+			action { play "mouse_click"; }
+	}
+
+	// Back2Fronts HUD
+	itemDef
+	{
+		name back2fronts_hud
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_HUD"
+		rect		B2F_OPTION5 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_hud
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawHUD"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION5 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts cursor hints
+	itemDef
+	{
+		name back2fronts_cursor_hints
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_CURSOR_HINTS"
+		rect		B2F_OPTION6 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_cursor_hints
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_cursorhints"
+		dvarFloatList { "@B2FMENU_CURSOR_FLOATING" 1 "@B2FMENU_DEFAULT" 3 "@B2FMENU_NONE" 0 }
+		rect		B2F_OPTION6 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_CURSOR_HINTS"
+		rect		B2F_OPTION6 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts mantle
+	itemDef
+	{
+		name back2fronts_mantle
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_MANTLE"
+		rect		B2F_OPTION7 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_mantle
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawMantleHint"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION7 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_MANTLE"
+		rect		B2F_OPTION7 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts hold breath
+	itemDef
+	{
+		name back2fronts_hold_breath
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_HOLD_BREATH"
+		rect		B2F_OPTION8 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_hold_breath
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawBreathHint"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION8 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_HOLD_BREATH"
+		rect		B2F_OPTION8 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts compass
+	itemDef
+	{
+		name back2fronts_compass
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_COMPASS"
+		rect		B2F_OPTION9 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_compass
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_hudCompassSize"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION9 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_COMPASS"
+		rect		B2F_OPTION9 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts compass fade
+	itemDef
+	{
+		name back2fronts_compass_fade
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FADE_COMPASS"
+		rect		B2F_OPTION10 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+//		dvartest "cg_hudCompassSize"
+//		hidedvar { "1" }
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_compass_fade
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "hud_fade_compass"
+		dvarFloatList { "@B2FMENU_YES" 8 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION10 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+//		dvartest "cg_hudCompassSize"
+//		hidedvar { "1" }
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_FADE_COMPASS"
+		rect		B2F_OPTION10 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+//		dvartest "cg_hudCompassSize"
+//		hidedvar { "0" }
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts health bar
+	itemDef
+	{
+		name back2fronts_health_bar
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_HEALTH_BAR"
+		rect		B2F_OPTION11 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_health_bar
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawHealth"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION11 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_HEALTH_BAR"
+		rect		B2F_OPTION11 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts health bar fade
+	itemDef
+	{
+		name back2fronts_health_bar_fade
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FADE_HEALTH_BAR"
+		rect		B2F_OPTION12 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+//		dvartest "cg_drawHealth"
+//		showdvar { "1" }
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_health_bar_fade
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "hud_fade_healthbar"
+		dvarFloatList { "@B2FMENU_YES" 2 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION12 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+//		dvartest "cg_drawHealth"
+//		showdvar { "1" }
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_FADE_HEALTH_BAR"
+		rect		B2F_OPTION12 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+//		dvartest "cg_drawHealth"
+//		showdvar { "0" }
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts ammo fade
+	itemDef
+	{
+		name back2fronts_ammo_fade
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FADE_AMMO"
+		rect		B2F_OPTION13 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_ammo_fade
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "hud_fade_ammodisplay"
+		dvarFloatList { "@B2FMENU_YES" 3 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION13 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_FADE_AMMO"
+		rect		B2F_OPTION13 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts offhand fade
+	itemDef
+	{
+		name back2fronts_offhand_fade
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FADE_OFFHAND"
+		rect		B2F_OPTION14 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_offhand_fade
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "hud_fade_offhand"
+		dvarFloatList { "@B2FMENU_YES" 3 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION14 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_FADE_OFFHAND"
+		rect		B2F_OPTION14 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts stance fade
+	itemDef
+	{
+		name back2fronts_stance_fade
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FADE_STANCE"
+		rect		B2F_OPTION15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_stance_fade
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "hud_fade_stance"
+		dvarFloatList { "@B2FMENU_YES" 1.7 "@B2FMENU_NO" 0 }
+		rect		B2F_OPTION15 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	itemDef
+	{
+		name back2fronts_grey
+		group grpControls
+		type ITEM_TYPE_TEXT
+		text "@B2FMENU_ENABLE_FADE_STANCE"
+		rect		B2F_OPTION15 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_GREYCOLOR
+		visible		1
+		dvartest "cg_drawHud"
+		showdvar { "0" }
+		decoration
+	}
+
+	// Back2Fronts - B2F default settings button
+	itemDef
+	{
+		name b2f_defaults_button
+		group grpControls
+		text "@B2FMENU_SET_B2F_DEFAULTS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		rect B2F_RESTORE_SETTINGS 190 13
+//		origin OPTIONS_ITEM_ORIGIN
+		textalign	OPTIONS_ITEM_ALIGN
+		textscale .3
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		forecolor .9 .9 .9 1
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+			hide grpControls;
+			show b2fdefaultspopup;
+		}
+	}
+
+	// Back2Fronts - GAME default settings button
+	itemDef
+	{
+		name game_defaults_button
+		group grpControls
+		text "@B2FMENU_SET_GAME_DEFAULTS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		rect GAME_RESTORE_SETTINGS 190 13
+//		origin OPTIONS_ITEM_ORIGIN
+		textalign	OPTIONS_ITEM_ALIGN
+		textscale .3
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		forecolor .9 .9 .9 1
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+			hide grpControls;
+			show gamedefaultspopup;
+		}
+	}
+
+	itemDef
+	{
+		name keyBindStatus
+		rect -55 250 360 15
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		origin OPTIONS_ITEM_ORIGIN
+		ownerdraw UI_KEYBINDSTATUS
+		text " "
+		style WINDOW_STYLE_FILLED
+//		backcolor OPTIONS_WINDOW_BACKCOLOR
+		forecolor .9 .9 .9 1
+		border 0
+		bordercolor .5 .5 .5 .5
+		textscale .20
+		textalignx 168
+		textalign 1
+		textaligny 12
+		visible 0
+		decoration
+	}
+
+		// Back2Fronts - B2F default settings window
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			type			ITEM_TYPE_TEXT
+			origin			HEADER_ORIGIN
+			forecolor		1 1 1 1
+			text			"@B2FMENU_SET_B2F_DEFAULTS"
+			textfont		UI_FONT_NORMAL
+			textscale		HEADER_SIZE
+			visible			1
+			decoration
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_THIS_WILL_RESTORE_ALL_SETTINGS"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 160 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_TO_THEIR_B2F_VALUE"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 175 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_ARE_YOU_SURE"
+			style 0
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 200 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name		b2f_defaults_window
+			group		b2fdefaultspopup
+			text		"@B2FMENU_YES"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		117.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				exec "exec ui\\b2f_cfg\\b2f_options_default.cfg";
+				hide b2fdefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor yes backcolor UI_BUTTON_BACK_COLOR }
+		}
+		itemDef
+		{
+			name		b2f_defaults_window
+			group		b2fdefaultspopup
+			text		"@B2FMENU_NO"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		217.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				hide b2fdefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor no backcolor UI_BUTTON_BACK_COLOR }
+		}
+
+		// Back2Fronts - GAME default settings window
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			type			ITEM_TYPE_TEXT
+			origin			HEADER_ORIGIN
+			forecolor		1 1 1 1
+			text			"@B2FMENU_SET_GAME_DEFAULTS"
+			textfont		UI_FONT_NORMAL
+			textscale		HEADER_SIZE
+			visible			1
+			decoration
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_THIS_WILL_RESTORE_ALL_SETTINGS"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 160 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_TO_THEIR_GAME_VALUE"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 175 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_ARE_YOU_SURE"
+			style 0
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 200 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name		game_defaults_window
+			group		gamedefaultspopup
+			text		"@B2FMENU_YES"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		117.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				exec "exec ui\\b2f_cfg\\game_options_default.cfg";
+				hide gamedefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor yes backcolor UI_BUTTON_BACK_COLOR }
+		}
+		itemDef
+		{
+			name		game_defaults_window
+			group		gamedefaultspopup
+			text		"@B2FMENU_NO"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		217.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				hide gamedefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor no backcolor UI_BUTTON_BACK_COLOR }
+		}
+	}
+}

@@ -1,0 +1,967 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings displayed in the menus go in this file."
+
+// Back2Fronts commons (aka menu.str)
+
+REFERENCE           YES
+LANG_ENGLISH        "Yes"
+
+REFERENCE           NO
+LANG_ENGLISH        "No"
+
+REFERENCE           NONE
+LANG_ENGLISH        "None"
+
+REFERENCE           DEFAULT
+LANG_ENGLISH        "Default"
+
+REFERENCE           FIXES_WATERMARK
+LANG_ENGLISH        "Back2Fronts Fixes"
+
+REFERENCE           FPS_TIME
+LANG_ENGLISH        "Time"
+
+REFERENCE           FPS_VERBOSE
+LANG_ENGLISH        "Verbose"
+
+REFERENCE           FPS_SIMPLE
+LANG_ENGLISH        "Simple"
+
+REFERENCE           CURSOR_FLOATING
+LANG_ENGLISH        "Floating"
+
+REFERENCE           GRENADE_DANGER_SAFE
+LANG_ENGLISH        "Safe"
+
+// Back2Fronts options/combats (aka menu.str)
+
+REFERENCE           OPTIONS
+LANG_ENGLISH        "Back2Fronts Game Options"
+
+REFERENCE           COMBATS
+LANG_ENGLISH        "Back2Fronts Combat Options"
+
+REFERENCE           SET_B2F_DEFAULTS
+LANG_ENGLISH        "Set Back2Fronts Defaults"
+
+REFERENCE           SET_GAME_DEFAULTS
+LANG_ENGLISH        "Set Game Defaults"
+
+REFERENCE           THIS_WILL_RESTORE_ALL_SETTINGS
+LANG_ENGLISH        "Each setting will be restored"
+
+REFERENCE           TO_THEIR_B2F_VALUE
+LANG_ENGLISH        "to Back2Fronts defaults."
+
+REFERENCE           TO_THEIR_GAME_VALUE
+LANG_ENGLISH        "to Game defaults."
+
+REFERENCE           ARE_YOU_SURE
+LANG_ENGLISH        "Are you sure?"
+
+// Back2Fronts options (aka menu.str)
+
+REFERENCE           ENABLE_MUSIC
+LANG_ENGLISH        "Enable Music"
+
+REFERENCE           ENABLE_BRASS
+LANG_ENGLISH        "Enable Ejecting Empty Cases (Brass)"
+
+REFERENCE           ENABLE_ALLY_NAMES
+LANG_ENGLISH        "Enable Ally Names"
+
+REFERENCE           ENABLE_FPS
+LANG_ENGLISH        "Enable Framerate Meter (FPS)"
+
+REFERENCE           ENABLE_HUD
+LANG_ENGLISH        "Enable Heads Up Display (HUD)"
+
+REFERENCE           ENABLE_CURSOR_HINTS
+LANG_ENGLISH        "Enable Cursor Hints"
+
+REFERENCE           ENABLE_MANTLE
+LANG_ENGLISH        "Enable Mantle Obstacle Hints"
+
+REFERENCE           ENABLE_HOLD_BREATH
+LANG_ENGLISH        "Enable Hold Breath Hints"
+
+REFERENCE           ENABLE_COMPASS
+LANG_ENGLISH        "Enable Compass"
+
+REFERENCE           ENABLE_FADE_COMPASS
+LANG_ENGLISH        "Enable Compass Fading"
+
+REFERENCE           ENABLE_HEALTH_BAR
+LANG_ENGLISH        "Enable Health Bar"
+
+REFERENCE           ENABLE_FADE_HEALTH_BAR
+LANG_ENGLISH        "Enable Health Bar Fading"
+
+REFERENCE           ENABLE_FADE_AMMO
+LANG_ENGLISH        "Enable Weapon Name/Count Fading"
+
+REFERENCE           ENABLE_FADE_OFFHAND
+LANG_ENGLISH        "Enable Grenade Count Fading"
+
+REFERENCE           ENABLE_FADE_STANCE
+LANG_ENGLISH        "Enable Stance Fading"
+
+// Back2Fronts combats (aka menu.str)
+
+REFERENCE           ENABLE_AMMO_REFILL
+LANG_ENGLISH        "Enable Ammo Refill At Next Level"
+
+REFERENCE           ENABLE_FRIENDLY_FIRE
+LANG_ENGLISH        "Enable Friendly Fire"
+
+REFERENCE           ENABLE_SCOPE_EXIT
+LANG_ENGLISH        "Enable Scope Exit On Damage"
+
+REFERENCE           ENABLE_EXPLOSION_SHOCKS
+LANG_ENGLISH        "Enable Explosion Shocks"
+
+REFERENCE           ENABLE_TURRET_CROSSHAIR
+LANG_ENGLISH        "Enable Crosshair For Static Guns"
+
+REFERENCE           ENABLE_ENEMY_CROSSHAIR
+LANG_ENGLISH        "Enable Enemy Crosshair Indicator"
+
+REFERENCE           ENABLE_HIT_DIRECTION
+LANG_ENGLISH        "Enable Hit Direction Indicator"
+
+REFERENCE           ENABLE_GRENADE_DANGER
+LANG_ENGLISH        "Enable Grenade Danger Indicator"
+
+
+REFERENCE           ENABLE_DEFAULT_LOADOUT
+LANG_ENGLISH        "Enable Default Weapon Loadout"
+
+REFERENCE           SWITCH_LOADOUT
+LANG_ENGLISH        "Weapon Selection: "
+
+REFERENCE           SWITCH_PRIMARY1			// springfieldnsc / enfield / mosin_nagant / kar98k
+LANG_ENGLISH        "I."
+
+REFERENCE           SWITCH_PRIMARY2			// springfieldlatensc / enfield / svt40 / g41
+LANG_ENGLISH        "II."
+
+REFERENCE           SWITCH_PRIMARY3			// m1garand / enfield / svt40 / g43
+LANG_ENGLISH        "III."
+
+REFERENCE           SWITCH_PRIMARY4			// springfield / enfield_scope / mosin_nagant_sniper / kar98k_scoped
+LANG_ENGLISH        "IV."
+
+REFERENCE           SWITCH_PRIMARY5			// springfieldlate / enfield_scope / mosin_nagant_sniper / kar98k_sniper
+LANG_ENGLISH        "V."
+
+REFERENCE           SWITCH_PRIMARY6			// m1garandsc / enfield_scope / svt40sc / g43_sniper
+LANG_ENGLISH        "VI."
+
+REFERENCE           SWITCH_PRIMARY7			// thompson / thompson_early / ppsh / mp38
+LANG_ENGLISH        "VII."
+
+REFERENCE           SWITCH_PRIMARY8			// thompson_latewar / thompson / ppshlate / mp40
+LANG_ENGLISH        "VIII."
+
+REFERENCE           SWITCH_PRIMARY9			// greasegun / sten / pps42 / mp41
+LANG_ENGLISH        "IX."
+
+REFERENCE           SWITCH_PRIMARY10			// m1carbine / stensd / pps43 / mp44
+LANG_ENGLISH        "X."
+
+REFERENCE           SWITCH_PRIMARY11			// m2carbine / stenlate / avt40 / fg42earlynsc
+LANG_ENGLISH        "XI."
+
+REFERENCE           SWITCH_PRIMARY12			// barearly / delisle / avt40 / fg42nsc
+LANG_ENGLISH        "XII."
+
+REFERENCE           SWITCH_PRIMARY13			// bar / bren / dp28port / mg34port
+LANG_ENGLISH        "XIII."
+
+REFERENCE           SWITCH_PRIMARY14			// 30calport / bren / dp28port / mg42port
+LANG_ENGLISH        "XIV."
+
+REFERENCE           SWITCH_PRIMARY15			// random
+LANG_ENGLISH        "XV."
+
+
+REFERENCE           SWITCH_SECONDARY1			// sw1917 / webley / nagant / luger
+LANG_ENGLISH        "I."
+
+REFERENCE           SWITCH_SECONDARY2			// colt / hp1935 / tt30 / p38
+LANG_ENGLISH        "II."
+
+REFERENCE           SWITCH_SECONDARY3			// m1a1bazooka / bazooka / ptrs41 / panzerfaust
+LANG_ENGLISH        "III."
+
+REFERENCE           SWITCH_SECONDARY4			// m9bazooka / m1a1bazooka / panzerfaust / ofenrohrschck
+LANG_ENGLISH        "IV."
+
+REFERENCE           SWITCH_SECONDARY5			// random
+LANG_ENGLISH        "V."
+
+
+REFERENCE           SWITCH_OFFHAND_FRAG1		// fraggrenade / mk1britishfrag / rgd-33russianfrag / stielfraggranate
+LANG_ENGLISH        "I."
+
+REFERENCE           SWITCH_OFFHAND_FRAG2		// fraggrenade / mk1britishfrag / rgd-33russianatck / stielhandgranate
+LANG_ENGLISH        "II."
+
+REFERENCE           SWITCH_OFFHAND_FRAG3		// m14thermite / no69britishatk / molotovruscoctail / eihandgranate_39
+LANG_ENGLISH        "III."
+
+REFERENCE           SWITCH_OFFHAND_FRAG4		// satchelchrg / gammon_grenade / f1_russiangrenade / stielhandladungs
+LANG_ENGLISH        "IV."
+
+REFERENCE           SWITCH_OFFHAND_FRAG5		// random
+LANG_ENGLISH        "V."
+
+
+REFERENCE           SWITCH_OFFHAND_SMOKE1		// smoke_grenade_american / smoke_grenade_british / smoke_grenade_russian / smoke_grenade_german
+LANG_ENGLISH        "I."
+
+REFERENCE           SWITCH_OFFHAND_SMOKE2		// m18_gcol_smoke_grenade / m18_gcol_smoke_grenade / smoke_grenade_russian / smoke_grenade_german
+LANG_ENGLISH        "II."
+
+REFERENCE           SWITCH_OFFHAND_SMOKE3		// m18_rcol_smoke_grenade / m18_rcol_smoke_grenade / smoke_grenade_russian / nebelkerzgranate
+LANG_ENGLISH        "III."
+
+REFERENCE           SWITCH_OFFHAND_SMOKE4		// m18_ycol_smoke_grenade / m18_ycol_smoke_grenade / smoke_grenade_russian / nebelkerzgranate
+LANG_ENGLISH        "IV."
+
+REFERENCE           SWITCH_OFFHAND_SMOKE5		// random
+LANG_ENGLISH        "V."
+
+// Back2Fronts level select (aka menu.str)
+
+REFERENCE           MISSION_01_LEVEL_03_TITLE
+LANG_ENGLISH        "Prison Break"
+
+REFERENCE           MISSION_01_LEVEL_03_DESC
+LANG_ENGLISH        "Escape the enemy territory."
+
+REFERENCE           MISSION_03_LEVEL_03_TITLE
+LANG_ENGLISH        "Stalingrad Sniper Duty"
+
+REFERENCE           MISSION_03_LEVEL_03_DESC
+LANG_ENGLISH        "Use a sniper rifle to eliminate enemy officers, look out for enemy snipers and repel counterattacks."
+
+REFERENCE           MISSION_04_LEVEL_04_TITLE
+LANG_ENGLISH        "Leningrad"
+
+REFERENCE           MISSION_04_LEVEL_04_DESC
+LANG_ENGLISH        "Overrun the fascist defences and repel their counter attacks."
+
+REFERENCE           MISSION_07_LEVEL_04_TITLE
+LANG_ENGLISH        "Angoville"
+
+REFERENCE           MISSION_07_LEVEL_04_DESC
+LANG_ENGLISH        "Capture and defend the town of Angoville."
+
+REFERENCE           MISSION_07_LEVEL_05_TITLE
+LANG_ENGLISH        "St.Lamaire"
+
+REFERENCE           MISSION_07_LEVEL_05_DESC
+LANG_ENGLISH        "Take out enemy mortar teams and neutralize enemy artillery gun, then eliminate all remaining resitance in the village."
+
+REFERENCE           MISSION_08_LEVEL_05_TITLE
+LANG_ENGLISH        "Touffreville"
+
+REFERENCE           MISSION_08_LEVEL_05_DESC
+LANG_ENGLISH        "Secure the town of Touffreville and establish a field HQ in the church."
+
+REFERENCE           MISSION_09_LEVEL_04_TITLE
+LANG_ENGLISH        "The Radio Base"
+
+REFERENCE           MISSION_09_LEVEL_04_DESC
+LANG_ENGLISH        "A joint effort to disable a nearby communications base."
+
+REFERENCE           MISSION_GE_LEVEL_RSM_TITLE
+LANG_ENGLISH        "Red Square Massacre"
+
+REFERENCE           MISSION_GE_LEVEL_RSM_DESC
+LANG_ENGLISH        "Join the bridgehead of the German forces and capture key structures in the city of Stalingrad."
+
+REFERENCE           MISSION_GE_LEVEL_PYRRHIC_TITLE
+LANG_ENGLISH        "Pyrrhic Victory"
+
+REFERENCE           MISSION_GE_LEVEL_PYRRHIC_DESC
+LANG_ENGLISH        "Rush with joint German forces in the Arnhem area to push back the British paratroopers before they reach their reinforcements."
+
+// Back2Fronts mission select (aka menu.str)
+
+REFERENCE           MISSION_04_TITLE
+LANG_ENGLISH        "Fortress Stalingrad and Leningrad"
+
+REFERENCE           MISSION_04_LOCATION
+LANG_ENGLISH        "        Stalingrad, U.S.S.R. - 1943 \nand Leningrad, U.S.S.R. - 1944"
+
+REFERENCE           MISSION_09_TITLE
+LANG_ENGLISH        "Hill 400 and Crossing the Rhine"
+
+REFERENCE           MISSION_09_LOCATION
+LANG_ENGLISH        "Hurtgen Forest, Germany  - 1944 \n  and Wallendar, Germany - 1945"
+
+REFERENCE           MISSION_GE_TITLE
+LANG_ENGLISH        "Fighting for the Wrong Side"
+
+REFERENCE           MISSION_GE_LOCATION
+LANG_ENGLISH        "The Third Reich, 1939 - 1945"
+
+// Back2Fronts info (aka menu.str)
+
+REFERENCE           INFO_TITLE
+LANG_ENGLISH        "Back2Fronts Info"
+
+REFERENCE           INFO_DETAILS
+LANG_ENGLISH        "For more details visit us at: www.moddb.com/mods/back2fronts-mod"
+
+// Back2Fronts info - credits (aka menu.str)
+
+REFERENCE           CREDITS_TITLE
+LANG_ENGLISH        "Credits"
+
+REFERENCE           CREDITS_ALPHABETA
+LANG_ENGLISH        "Names are in alphabetical order"
+
+// Back2Fronts info - credits developers (aka menu.str)
+
+REFERENCE           CREDITS_DEVELOPERS
+LANG_ENGLISH        "Developers:"
+
+REFERENCE           CREDITS_CROWHITEWOLF
+LANG_ENGLISH        "CroWhiteWolf a.k.a. Captain_Victor"
+
+REFERENCE           CREDITS_ESTONIAN
+LANG_ENGLISH        "Estonian a.k.a. 3st0nian"
+
+REFERENCE           CREDITS_HEAVYMETAL
+LANG_ENGLISH        "Heavymetal"
+
+REFERENCE           CREDITS_JESSEJOYDB
+LANG_ENGLISH        "Jessejoydb"
+
+REFERENCE           CREDITS_MCH2207CZ
+LANG_ENGLISH        "MCh2207Cz (Mod Leader)"
+
+REFERENCE           CREDITS_PCAPAOLO
+LANG_ENGLISH        "Pcapaolo"
+
+REFERENCE           CREDITS_PERSONASC
+LANG_ENGLISH        "Person-ASC a.k.a. Fainyance11"
+
+REFERENCE           CREDITS_PERUN58
+LANG_ENGLISH        "Perun58"
+
+REFERENCE           CREDITS_SPLINT_CELL
+LANG_ENGLISH        "SPLinT_CeLL"
+
+REFERENCE           CREDITS_TOMALLA
+LANG_ENGLISH        "Tomalla"
+
+REFERENCE           CREDITS_TORRE
+LANG_ENGLISH        "Torre a.k.a. Torr3"
+
+REFERENCE           CREDITS_TRIBY
+LANG_ENGLISH        "Triby"
+
+REFERENCE           CREDITS_VASSILITZAISEV
+LANG_ENGLISH        "Vassili_Tzaisev"
+
+REFERENCE           CREDITS_WARCRIMES
+LANG_ENGLISH        "War_Crimes"
+
+REFERENCE           CREDITS_WICOPP
+LANG_ENGLISH        "Wicopp a.k.a. WCP"
+
+REFERENCE           CREDITS_XXXCYCLONEXXX
+LANG_ENGLISH        "xxxCYCLONExxx"
+
+// Back2Fronts info - credits special thanks (aka menu.str)
+
+REFERENCE           CREDITS_SPECIAL_THANKS
+LANG_ENGLISH        "Special Thanks:"
+
+REFERENCE           CREDITS_ALUCARD
+LANG_ENGLISH        "AluCarD"
+
+REFERENCE           CREDITS_BABYCOP
+LANG_ENGLISH        "Babycop"
+
+REFERENCE           CREDITS_DIEGOLOGIC
+LANG_ENGLISH        "Diego Logic"
+
+REFERENCE           CREDITS_GERICEMAN
+LANG_ENGLISH        "GER-Iceman"
+
+REFERENCE           CREDITS_JAKOB93
+LANG_ENGLISH        "Jakob93 a.ka. Mortyr93"
+
+REFERENCE           CREDITS_KNIFEINFACE
+LANG_ENGLISH        "KnifeInFace"
+
+REFERENCE           CREDITS_LEONBRINKMANN
+LANG_ENGLISH        "Leon Brinkmann"
+
+REFERENCE           CREDITS_MEESHMAN
+LANG_ENGLISH        "Meeshman"
+
+REFERENCE           CREDITS_PLEIADES
+LANG_ENGLISH        "Pleiades a.k.a. RuhigSein"
+
+REFERENCE           CREDITS_POINTY
+LANG_ENGLISH        "Pointy"
+
+REFERENCE           CREDITS_ACE008
+LANG_ENGLISH        "Ryan Krysiak a.k.a. Ace008"
+
+REFERENCE           CREDITS_SOULWAX
+LANG_ENGLISH        "Soulwax"
+
+REFERENCE           CREDITS_SUPERGUN11
+LANG_ENGLISH        "Supergun11"
+
+REFERENCE           CREDITS_TAINTXS
+LANG_ENGLISH        "Taintxs"
+
+REFERENCE           CREDITS_TITOPRICUS
+LANG_ENGLISH        "Tito Pricus"
+
+REFERENCE           CREDITS_TOMBMX
+LANG_ENGLISH        "Tom BMX"
+
+REFERENCE           CREDITS_YORKSHIRERIFLES
+LANG_ENGLISH        "Yorkshire Rifles"
+
+// Back2Fronts info - weapons (aka menu.str)
+
+REFERENCE           WEAPONS_TITLE
+LANG_ENGLISH        "Weapons"
+
+REFERENCE           WEAPONS_HUD_ACCU_DMG_MOBILE
+LANG_ENGLISH        "Pickup HUD icon:\nAccuracy:\nDamage:\nMobility:"
+
+// Back2Fronts info - weapons specifications (aka menu.str)
+
+REFERENCE           SPEC_30CAL
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 14.7kg unloaded\nMagazine Capacity: 100\nRate of Fire: cca 600RPM"
+
+REFERENCE           SPEC_AVT40
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 766m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 15 + 1 in chamber\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_BAR
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 8.9kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 350rpm and cca 550RPM"
+
+REFERENCE           SPEC_BAR_EARLY
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 7.3kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 350rpm and cca 550RPM"
+
+REFERENCE           SPEC_BAZOOKA
+LANG_ENGLISH        "Cartridge: 2.36" M6\nMuzzle Velocity: cca 81m/s\nWeight: cca 5.9kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_BERETTA
+LANG_ENGLISH        "Cartridge: 9x17mm Browning Short\nMuzzle Velocity: cca 300m/s\nWeight: cca 0.6kg unloaded\nMagazine Capacity: 7 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_BREDA
+LANG_ENGLISH        "Cartridge: 6.5×52mm Carcano\nMuzzle Velocity: cca 660m/s\nWeight: cca 10.6kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 500RPM"
+
+REFERENCE           SPEC_BREN
+LANG_ENGLISH        "Cartridge: .303 British\nMuzzle Velocity: cca 744m/s\nWeight: cca 10.1kg unloaded\nMagazine Capacity: 30\nRate of Fire: cca 500RPM"
+
+REFERENCE           SPEC_C96
+LANG_ENGLISH        "Cartridge: 7.63x25mm Mauser and/or 7.62x25mm Tokarev\nMuzzle Velocity: cca 425m/s\nWeight: cca 1.1kg unloaded\nMagazine Capacity: 10\nRate of Fire: N/A"
+
+REFERENCE           SPEC_CARCANO
+LANG_ENGLISH        "Cartridge: 6.5×52mm Carcano\nMuzzle Velocity: cca 755m/s\nWeight: cca 3.4kg unloaded\nMagazine Capacity: 6\nRate of Fire: N/A"
+
+REFERENCE           SPEC_COLT45
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 253m/s\nWeight: cca 1.1kg unloaded\nMagazine Capacity: 7 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_DELISLE
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 260m/s\nWeight: cca 3.7kg unloaded\nMagazine Capacity: 7 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_DOUBLE_BARREL
+LANG_ENGLISH        "Cartridge: 12 gauge\nMuzzle Velocity: cca 305m/s\nWeight: cca 3.3kg unloaded\nMagazine Capacity: 2\nRate of Fire: N/A"
+
+REFERENCE           SPEC_DP28
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 840m/s\nWeight: cca 10.3kg unloaded\nMagazine Capacity: 47\nRate of Fire: cca 550RPM"
+
+REFERENCE           SPEC_LEEENFIELD
+LANG_ENGLISH        "Cartridge: .303 British\nMuzzle Velocity: cca 744m/s\nWeight: cca 4.1kg unloaded\nMagazine Capacity: 10\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_LEEENFIELD
+LANG_ENGLISH        "Cartridge: .303 British\nMuzzle Velocity: cca 744m/s\nWeight: cca 6kg unloaded\nMagazine Capacity: 10\nRate of Fire: N/A"
+
+REFERENCE           SPEC_FG42
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 740m/s\nWeight: cca 6kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 750RPM"
+
+REFERENCE           SPEC_FG42_EARLY
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 740m/s\nWeight: cca 5.4kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_FG42_UNSCOPED_EARLY
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 740m/s\nWeight: cca 4.4kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_FG42_UNSCOPED
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 740m/s\nWeight: cca 5kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 750RPM"
+
+REFERENCE           SPEC_G41
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 775m/s\nWeight: cca 4.9kg unloaded\nMagazine Capacity: 10\nRate of Fire: N/A"
+
+REFERENCE           SPEC_G43
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 750m/s\nWeight: cca 4.3kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_G43
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 750m/s\nWeight: cca 5.3kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_GREASEGUN
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 280m/s\nWeight: cca 3.5kg unloaded\nMagazine Capacity: 30\nRate of Fire: cca 450RPM"
+
+REFERENCE           SPEC_HD
+LANG_ENGLISH        "Cartridge: .22 Long Rifle\nMuzzle Velocity: cca 305m/s\nWeight: cca 0.9kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_HD_SD
+LANG_ENGLISH        "Cartridge: .22 Long Rifle\nMuzzle Velocity: cca 305m/s\nWeight: cca 1.4kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_HP1935
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 340m/s\nWeight: cca 1kg unloaded\nMagazine Capacity: 13 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_KAR98K
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 760m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_KAR98K_EARLY
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 760m/s\nWeight: cca 4.4kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_KAR98K
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 760m/s\nWeight: cca 5.1kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_LUGER
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 350m/s\nWeight: cca 0.9kg unloaded\nMagazine Capacity: 8 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_LUGER_SD
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 285m/s\nWeight: cca 1.4kg unloaded\nMagazine Capacity: 8 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_M1A1_CARBINE
+LANG_ENGLISH        "Cartridge: .30 Carbine\nMuzzle Velocity: cca 600m/s\nWeight: cca 2.5kg unloaded\nMagazine Capacity: 15 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_M1_CARBINE
+LANG_ENGLISH        "Cartridge: .30 Carbine\nMuzzle Velocity: cca 600m/s\nWeight: cca 2.4kg unloaded\nMagazine Capacity: 15 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_M1_GARAND
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 4.4kg unloaded\nMagazine Capacity: 8\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_M1_GARAND
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 5.4kg unloaded\nMagazine Capacity: 8\nRate of Fire: N/A"
+
+REFERENCE           SPEC_M1A1_BAZOOKA
+LANG_ENGLISH        "Cartridge: 2.36" M6\nMuzzle Velocity: cca 81m/s\nWeight: cca 5.8kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_M2_CARBINE
+LANG_ENGLISH        "Cartridge: .30 Carbine\nMuzzle Velocity: cca 600m/s\nWeight: cca 2.4kg unloaded\nMagazine Capacity: 30 + 1 in chamber\nRate of Fire: cca 850RPM"
+
+REFERENCE           SPEC_M9_BAZOOKA
+LANG_ENGLISH        "Cartridge: 2.36" M6A3\nMuzzle Velocity: cca 81m/s\nWeight: cca 6.5kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_MAB38
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 429m/s\nWeight: cca 4.2kg unloaded\nMagazine Capacity: 40\nRate of Fire: cca 600RPM"
+
+REFERENCE           SPEC_MG34
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 755m/s\nWeight: cca 12.5kg unloaded\nMagazine Capacity: 50\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_MG42
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 745m/s\nWeight: cca 11.5kg unloaded\nMagazine Capacity: 50\nRate of Fire: cca 1200RPM"
+
+REFERENCE           SPEC_MOSINNAGANT
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 810m/s\nWeight: cca 4kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_MOSINNAGANT
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 810m/s\nWeight: cca 5.1kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_MP38
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 381m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 500RPM"
+
+REFERENCE           SPEC_MP40
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 381m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 500RPM"
+
+REFERENCE           SPEC_MP41
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 381m/s\nWeight: cca 3.7kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 500RPM"
+
+REFERENCE           SPEC_MP44
+LANG_ENGLISH        "Cartridge: 7.92x33mm Kurz\nMuzzle Velocity: cca 685m/s\nWeight: cca 4.6kg unloaded\nMagazine Capacity: 30 + 1 in chamber\nRate of Fire: cca 550RPM"
+
+REFERENCE           SPEC_SCOPED_MP44
+LANG_ENGLISH        "Cartridge: 7.92x33mm Kurz\nMuzzle Velocity: cca 685m/s\nWeight: cca 5.6kg unloaded\nMagazine Capacity: 30 + 1 in chamber\nRate of Fire: cca 550RPM"
+
+REFERENCE           SPEC_NAGANT
+LANG_ENGLISH        "Cartridge: 7.62x38mmR\nMuzzle Velocity: cca 272m/s\nWeight: cca 0.8kg unloaded\nMagazine Capacity: 7\nRate of Fire: N/A"
+
+REFERENCE           SPEC_NAGANT_SD
+LANG_ENGLISH        "Cartridge: 7.62x38mmR\nMuzzle Velocity: cca 272m/s\nWeight: cca 1.1kg unloaded\nMagazine Capacity: 7\nRate of Fire: N/A"
+
+REFERENCE           SPEC_P38
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 365m/s\nWeight: cca 0.9kg unloaded\nMagazine Capacity: 8 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_P38_SD
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 285m/s\nWeight: cca 1.3kg unloaded\nMagazine Capacity: 8 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_PANZERSCHRECK_EARLY
+LANG_ENGLISH        "Cartridge: 88mm RPzB.Gr.4322\nMuzzle Velocity: cca 110m/s\nWeight: cca 9.5kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_PANZERFAUST
+LANG_ENGLISH        "Cartridge: 149mm\nMuzzle Velocity: cca 60m/s\nWeight: cca 6.3kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_PANZERSCHRECK
+LANG_ENGLISH        "Cartridge: 88mm RPzB.Gr.4992\nMuzzle Velocity: cca 110m/s\nWeight: cca 11kg unloaded\nMagazine Capacity: none\nRate of Fire: N/A"
+
+REFERENCE           SPEC_PPS42
+LANG_ENGLISH        "Cartridge: 7.62x25mm Tokarev\nMuzzle Velocity: cca 488m/s\nWeight: cca 3.3kg unloaded\nMagazine Capacity: 35\nRate of Fire: cca 700RPM"
+
+REFERENCE           SPEC_PPS43
+LANG_ENGLISH        "Cartridge: 7.62x25mm Tokarev\nMuzzle Velocity: cca 488m/s\nWeight: cca 3.2kg unloaded\nMagazine Capacity: 35\nRate of Fire: cca 700RPM"
+
+REFERENCE           SPEC_PPSH
+LANG_ENGLISH        "Cartridge: 7.62x25mm Tokarev\nMuzzle Velocity: cca 488m/s\nWeight: cca 5.4kg unloaded\nMagazine Capacity: 71\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_PPSH_LATE
+LANG_ENGLISH        "Cartridge: 7.62x25mm Tokarev\nMuzzle Velocity: cca 488m/s\nWeight: cca 4kg unloaded\nMagazine Capacity: 35\nRate of Fire: cca 900RPM"
+
+REFERENCE           SPEC_PTRS41
+LANG_ENGLISH        "Cartridge: 14.5x114mm\nMuzzle Velocity: cca 1013m/s\nWeight: cca 20.3kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SHOTGUN
+LANG_ENGLISH        "Cartridge: 12 gauge\nMuzzle Velocity: cca 305m/s\nWeight: cca 3.6kg unloaded\nMagazine Capacity: 6\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SPRINGFIELD_UNSCOPED
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SPRINGFIELD_UNSCOPED_LATE
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SPRINGFIELD
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 4.4kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SPRINGFIELD_LATE
+LANG_ENGLISH        "Cartridge: .30-06 Springfield\nMuzzle Velocity: cca 853m/s\nWeight: cca 4.4kg unloaded\nMagazine Capacity: 5\nRate of Fire: N/A"
+
+REFERENCE           SPEC_STEN
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 366m/s\nWeight: cca 3.3kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 550RPM"
+
+REFERENCE           SPEC_STEN_LATE
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 366m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 550RPM"
+
+REFERENCE           SPEC_STEN_SD
+LANG_ENGLISH        "Cartridge: 9x19mm Parabellum\nMuzzle Velocity: cca 305m/s\nWeight: cca 3.5kg unloaded\nMagazine Capacity: 32\nRate of Fire: cca 450RPM"
+
+REFERENCE           SPEC_SVT40
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 766m/s\nWeight: cca 3.9kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SCOPED_SVT40
+LANG_ENGLISH        "Cartridge: 7.62x54mmR Mosin-Nagant\nMuzzle Velocity: cca 766m/s\nWeight: cca 5kg unloaded\nMagazine Capacity: 10 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_SW1917
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 232m/s\nWeight: cca 1kg unloaded\nMagazine Capacity: 6\nRate of Fire: N/A"
+
+REFERENCE           SPEC_THOMPSON_EARLY
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 280m/s\nWeight: cca 5kg unloaded\nMagazine Capacity: 50\nRate of Fire: cca 700RPM"
+
+REFERENCE           SPEC_THOMPSON_LATE
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 280m/s\nWeight: cca 4.9kg unloaded\nMagazine Capacity: 30\nRate of Fire: cca 600RPM"
+
+REFERENCE           SPEC_THOMPSON
+LANG_ENGLISH        "Cartridge: .45 Automatic Colt Pistol\nMuzzle Velocity: cca 280m/s\nWeight: cca 4.7kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 700RPM"
+
+REFERENCE           SPEC_TT30
+LANG_ENGLISH        "Cartridge: 7.62x25mm Tokarev\nMuzzle Velocity: cca 420m/s\nWeight: cca 0.9kg unloaded\nMagazine Capacity: 8 + 1 in chamber\nRate of Fire: N/A"
+
+REFERENCE           SPEC_WEBLEY
+LANG_ENGLISH        "Cartridge: .455 Webley\nMuzzle Velocity: cca 190m/s\nWeight: cca 1.1kg unloaded\nMagazine Capacity: 6\nRate of Fire: N/A"
+
+REFERENCE           SPEC_ZB26
+LANG_ENGLISH        "Cartridge: 7.92x57mm Mauser\nMuzzle Velocity: cca 762m/s\nWeight: cca 9.2kg unloaded\nMagazine Capacity: 20\nRate of Fire: cca 500RPM"
+
+// Back2Fronts info - weapons descriptions (aka menu.str)
+
+REFERENCE           DESC_30CAL
+LANG_ENGLISH        "The M1919A6 Browning is American light machine gun. It was developed by modifing and lightening the M1919A4 heavy machine gun. The resulting weapon is excellent in providing consistent squad support fire but suffers from oversized dimensions and great weight which both reduce weapon's efficiency."
+
+REFERENCE           DESC_AVT40
+LANG_ENGLISH        "The AVT-40 Tokarev is Soviet automatic rifle. Designed by F.Tokarev, it was an attempt to create a weapon that could cover the roles of both light machine guns and sub-machine guns to compensate lower production rates of these. As a result, it is a lightweight versatile weapon that suffers from high recoil, limited accuracy and bad controlability during full automatic fire."
+
+REFERENCE           DESC_BAR
+LANG_ENGLISH        "The BAR M1918A2 is American light machine gun. Designed by J.M.Browning, it was used to lay down accurate suppression fire at enemy positions. This version has a late war setup with bipod, carrying handle and buttstock strap."
+
+REFERENCE           DESC_BAR_EARLY
+LANG_ENGLISH        "The BAR M1918A2 is American light machine gun or more precisely a squad support weapon. Designed by J.M.Browning, it was used to lay down accurate suppression fire at enemy positions. This version has an early war setup without any bipod, carrying handle or buttstock strap."
+
+REFERENCE           DESC_BAZOOKA
+LANG_ENGLISH        "The M1 Bazooka is American anti-tank rocket launcher. It was one of the first anti-tank weapons that utilized recoilless principle to launch a rocket propelled projectile with HEAT warhead. The usage of such weapon covers not only anti-tank warfare but any hardened targets like pillboxes or machine gun nests."
+
+REFERENCE           DESC_BERETTA
+LANG_ENGLISH        "The Beretta M34 is Italian selfloading pistol. Designed by Beretta company, it was a very lightweight, small profile and handy sidearm. During the war, it was a most praised war trophy - second only to Parabellum P.08."
+
+REFERENCE           DESC_BREDA
+LANG_ENGLISH        "The Breda Mod.30 is Italian light machine gun. Designed by Breda company, it was developed over a complex tray feeding mechanism that dates back to first early machine guns. Because of that the cartridges must have been oiled for proper feeding resulting in reliability problems in hard conditions."
+
+REFERENCE           DESC_BREN
+LANG_ENGLISH        "The Brengun Mk.II is British light machine gun. It was developed from Czechoslovakian ZB vz. 26 line of machine guns by V.Holek. It prooved itself being a very reliable, durable and accurate machine gun during the war earning highest respect."
+
+REFERENCE           DESC_C96
+LANG_ENGLISH        "The Mauser C.96 is German selfloading pistol. Designed at Mauser company, it was one of very first selfloading pistol designs in the world. It became very popular throughout the world because it used quite powerful set of cartridges and was very reliable for the time. It was also very popular in Tsar Russia and then in Soviet Union."
+
+REFERENCE           DESC_CARCANO
+LANG_ENGLISH        "The Mannlicher-Carcano Mod.91 is Italian bolt-action rifle. It was developed by S.Carcano with usage of F.Mannlicher's feeding mechanism. The resulting weapon was simple and reliable. Its drawbacks were somewhat underpowered cartridge and (like on all bolt-actions) slow rate of fire."
+
+REFERENCE           DESC_COLT45
+LANG_ENGLISH        "The Colt M1911A1 is American selfloading pistol. It was developed by J.M.Browning for US Army trials for a new service sidearm. Thanks to its top notch reliability, simplicity and powerfull cartridge it gained highest possible respect and love of the troops and became a legend."
+
+REFERENCE           DESC_DELISLE
+LANG_ENGLISH        "The De Lisle C.C. is British suppresed bolt-action carbine. It was developed to serve as a noiseless weapon for covert operations with British Commando units on occupied areas. Its suppressor was so effective that the only audible sound was the operation of the bolt."
+
+REFERENCE           DESC_DOUBLE_BARREL
+LANG_ENGLISH        "The Double-barrel shotgun is a widespread and versatile weapon to fulfill various roles - though mostly of civilian nature. Although, it is a popular weapon of choice for militias, partisans, insurgents and alike throughout many conficts. The common break open action is simple yet accurate and robust."
+
+REFERENCE           DESC_DP28
+LANG_ENGLISH        "The DP-27 Degtyaryov is Soviet light machine gun. Designed by V.Degtyaryov, it was developed as a light machine gun with the emphasis on lightweight, simple construction and reliability. Resulting weapon was a bit crude but functional, the only severe drawback being its complex magazine."
+
+REFERENCE           DESC_LEEENFIELD
+LANG_ENGLISH        "The Lee-Enfield No.4 Mk.I is British bolt-action rifle. Designed at Enfield company, it represents one of the finest bolt-action designs of all time. Its bolt operation is fast, smooth and reliable making it one of the fastest (if not the fastest) bolt-action rifle ever. It also has a magazine feeding mechanism which was something well ahead of time, though it was not used as such in British doctrine."
+
+REFERENCE           DESC_SCOPED_LEEENFIELD
+LANG_ENGLISH        "The Lee-Enfield No.4 Mk.IT + No.32 x3 is British bolt-action sniper rifle. These were made from the regular serial produced rifles that were picked up for their outstanding accuracy. They used a standard British 3power No32 telescope."
+
+REFERENCE           DESC_FG42
+LANG_ENGLISH        "The F.G.42G + Z.F.4 x4 is German automatic marksman rifle. Designed by L.Stange, these weapons were revolutional designs for the time. They were developed as universal weapons to replace rifles, sub-machine guns and light machine guns in Fallschirmjager units. Resulting weapons were complex, versatile tools but hard to control during long bursts. This is late version equipped with a standard German 4power Z.F.4 scope."
+
+REFERENCE           DESC_FG42_EARLY
+LANG_ENGLISH        "The F.G.42E + Z.F.G.42 x4 is German automatic marksman rifle. Designed by L.Stange, these weapons were revolutional designs for the time. They were developed as universal weapons to replace rifles, sub-machine guns and light machine guns in Fallschirmjager units. Resulting weapons were complex, versatile tools but hard to control during long bursts. This is early version equipped with a special German 4power Z.F.G.42 scope."
+
+REFERENCE           DESC_FG42_UNSCOPED_EARLY
+LANG_ENGLISH        "The F.G.42E is German automatic rifle. Designed by L.Stange, these weapons were revolutional designs for the time. They were developed as universal weapons to replace rifles, sub-machine guns and light machine guns in Fallschirmjager units. Resulting weapons were complex, versatile tools but hard to control during long bursts. This is early version."
+
+REFERENCE           DESC_FG42_UNSCOPED
+LANG_ENGLISH        "The F.G.42G is German automatic rifle. Designed by L.Stange, these weapons were revolutional designs for the time. They were developed as universal weapons to replace rifles, sub-machine guns and light machine guns in Fallschirmjager units. Resulting weapons were complex, versatile tools but hard to control during long bursts. This is late version."
+
+REFERENCE           DESC_G41
+LANG_ENGLISH        "The G.41(W) is German selfloading rifle. Designed at Walther company, it was not very succesful despite long selfloading rifle development in Germany. It used an unusual gas system which tended to fail in hard conditions. The feeding using stripper clips inserted into an internal magazine was its second main drawback."
+
+REFERENCE           DESC_G43
+LANG_ENGLISH        "The G.43 is German selfloading rifle. After meeting with the Soviet Tokarev selfloading rifles, Germans decided to adopt gas system similar to the SVT and redesign the feeding mechanism. The resulting weapon by Walther company gained much respect on battlefield for good reliability, handling and durability."
+
+REFERENCE           DESC_SCOPED_G43
+LANG_ENGLISH        "The G.43 + Z.F.4 x4 is German selfloading marksman rifle. All G.43 rifles featured a scope rail milled into the receiver to attach a standard German 4power Z.F.4 scope."
+
+REFERENCE           DESC_GREASEGUN
+LANG_ENGLISH        "The M3 Greasegun is American sub-machine gun. Designed by G.Hyde, it was meant as a replacement for Thompson series to lower productional costs. As a result these weapons were very crude simple designs with poor handling and limited lifetime."
+
+REFERENCE           DESC_HD
+LANG_ENGLISH        "The High-Standard HD is American selfloading pistol. Designed at High-Standard company, it was accepted into US Army as a training and target sidearm alongside with the Colt M1911A1."
+
+REFERENCE           DESC_HD_SD
+LANG_ENGLISH        "The High-Standard HD + sil is American suppresed selfloading pistol. It was accepted by OSS for service in covert operations on occupied areas. Its suppressor was very effective but it tended to stop the selfloading functionability making it a "bolt-action". Second drawback was limited lifetime of the suppressor."
+
+REFERENCE           DESC_HP1935
+LANG_ENGLISH        "The Browning High Power is a Belgian selfloading pistol. Designed by J.M.Browning and D.Saive, it can be considered a follow up of Colt M1911. The resulting weapon had shared reliability and simplicity with the Colt M1911 plus good handling features and high capacity magazine (first ever in a pistol) - making it one of the finest pistol designs of all time. It was used by both Germans and British."
+
+REFERENCE           DESC_KAR98K
+LANG_ENGLISH        "The Mauser K98k is German bolt-action rifle. It is a further development of G98 designed by P.Mauser. Its bolt action became a prototype of well engineered bolt - the one that other bolts were compared to. It was simple, reliable, durable and very strong. The rifle itself was alike - simple, functional and very accurate. Its only drawback (like on all bolt-actions) is slow rate of fire."
+
+REFERENCE           DESC_SCOPED_KAR98K_EARLY
+LANG_ENGLISH        "The Mauser K98k + Z.F.41 x1.5 is German bolt-action marksman rifle. It is intended to directly support frontline forces so a powerfull scope was not needed. Standard German 1.5power Z.F.41 scope is exactly like that - a low power scope to provide limited ranged accuracy."
+
+REFERENCE           DESC_SCOPED_KAR98K
+LANG_ENGLISH        "The Mauser K98k + Zielvier x4 is German bolt-action sniper rifle. Combination of a very fine rifle design with the best optics by Carl Zeiss became to be one of the most feared sniper weapons in the war and a symbol. The Zielvier scope had a 4power magnification."
+
+REFERENCE           DESC_LUGER
+LANG_ENGLISH        "The Parabellum P.08 is German selfloading pistol. It was one of the world's first pistol designs. It was designed by G.Luger (after whom it is familiary called) and featured an unique toggle locked bolt. Highly curved hand grip gave it perfect ergonomics and natural handling attributes. This aspect combined with high quality production led to outstanding accuracy. Also, it was the most sought after war trophy."
+
+REFERENCE           DESC_LUGER_SD
+LANG_ENGLISH        "The Parabellum P.08 + sil is German suppressed selfloading pistol. It is equiped with suppressor for service with covert operations."
+
+REFERENCE           DESC_M1A1_CARBINE
+LANG_ENGLISH        "The M1A1 Carbine is American selfloading carbine. It is basically same as the M1 version but specially equiped with collapsible buttstock for US Airborne troops."
+
+REFERENCE           DESC_M1_CARBINE
+LANG_ENGLISH        "The M1 Carbine is American selfloading carbine. Designed at Winchester company, it was a weapon meant to equip those men who cannot carry full sized rifle but need something more than a pistol or sub-machine gun (drivers, radio operators, artillery crews, etc.). It proved to be so successful that a lot of frontline troops decided to carry them. It used a specially developed intermediate cartridge."
+
+REFERENCE           DESC_M1_GARAND
+LANG_ENGLISH        "The M1 Garand is American selfloading rifle. Designed by J.Garand for US Army trials for a new service rifle. It was high quality produced, reliable and durable rifle which became a symbol. Its high volume of fire was amazing. The only drawback that can be found is its feeding mechanism utilizing en-bloc clips."
+
+REFERENCE           DESC_SCOPED_M1_GARAND
+LANG_ENGLISH        "The M1C Garand + M81 x2.25 is American selfloading marksman rifle. Late in war it was decided to adopt M1 Garand into a marksman-sniper rifle. It is equiped with standard American 2.25power M81 scope."
+
+REFERENCE           DESC_M1A1_BAZOOKA
+LANG_ENGLISH        "The M1A1 Bazooka is American anti-tank rocket launcher. Improvement over the M1 version includes simplified design, better sights and improved reliability and safety."
+
+REFERENCE           DESC_M2_CARBINE
+LANG_ENGLISH        "The M2 Carbine is American automatic carbine. Further development of the M1 Carbine led to a selective fire version M2 that was issued with larger 30-round curved magazines. It was still a lightweight handy weapon like other Carbine versions but the rate of fire was so high making it hard to control."
+
+REFERENCE           DESC_M9_BAZOOKA
+LANG_ENGLISH        "The M9 Bazooka is American anti-tank rocket launcher. Improvement over the M1/M1A1 version includes greater range, higher penetration, better sights and improved reliability and safety."
+
+REFERENCE           DESC_MAB38
+LANG_ENGLISH        "The Beretta MAB38 is Italian sub-machine gun. Designed at Beretta company, it is considered to be one of the finest sub-machine guns of the war thanks to high production quality, outstanding accuracy (for a sub-machine gun), handling and reliability."
+
+REFERENCE           DESC_MG34
+LANG_ENGLISH        "The M.G.34 is German general purpose machine gun. Designed at Mauser company by H.Vollmer, it was the world's first general purpose machine gun so it can fulfill roles of heavy (on tripod) and light (on bipod) machine guns. It had high rate of fire and selective fire function. For the time, it was a revolutional design. It had few drawbacks like being costy to produce and requiring regular maintenance and cleaning."
+
+REFERENCE           DESC_MG42
+LANG_ENGLISH        "The M.G.42 is German general purpose machine gun. Designed at Grossfuss company by E.Grunow, it was a weapon to improve the general purpose machine gun idea and also lower the costs and increase reliability. Resulting weapon was simple, reliable and had extreme high rate of fire. This combination proved immediatelly and created a legend and symbol."
+
+REFERENCE           DESC_MOSINNAGANT
+LANG_ENGLISH        "The Mosin-Nagant 1891/30 is Soviet bolt-action rifle. It was developed by S.I.Mosin and L.Nagant. It is a simple and very reliable design that proved itself in hard conditions. Main drawback (like on all bolt-actions) is slow rate of fire."
+
+REFERENCE           DESC_SCOPED_MOSINNAGANT
+LANG_ENGLISH        "The Mosin-Nagant 1891/30 + PU x3.5 is Soviet bolt-action sniper rifle. These were made from the regular serial produced rifles that were picked up for their outstanding accuracy. These weapons utilized standard Soviet 3.5power PU scope which was a simple design but very effective."
+
+REFERENCE           DESC_MP38
+LANG_ENGLISH        "The M.P.38 is German sub-machine gun. Designed at Erma company by H.Vollmer and B.Geipel, it was a first weapon ever which used plastics and stamped steel parts (in order to reduce cost and enable mass production). Also, it is a first weapon with collapsible buttstock. The purpose of this weapon was to equip elite frontline troops (paratroopers, tank crews and squad leaders) with a rapid firing automatic weapon. The success of such weapon was outstanding."
+
+REFERENCE           DESC_MP40
+LANG_ENGLISH        "The M.P.40 is German sub-machine gun. It was a simplified version of the M.P.38 in order to increase production and reduce cost. It also included several modifications to the design thanks to battle field experience which generally improved safety and reliability. This variant became the most common one during war."
+
+REFERENCE           DESC_MP41
+LANG_ENGLISH        "The M.P.41 is German sub-machine gun. Designed by H.Schmeisser, it was an attempt to redesign the M.P.40 concept into a more fine and preciselly made weapon."
+
+REFERENCE           DESC_MP44
+LANG_ENGLISH        "The M.P.44 is German assault rifle. Designed at Haenel company by H.Schmeisser, it was a revolutional construction which created a new weapon class - the assault rifle and then entirely changed infantry battle field. It was a compromise between rifle and sub-machine gun because it was a lightweight, relively short and selective fire weapon firing an intermediate round. The key to its success was the "short" rifle round which standed right between pistol and rifle cartridges."
+
+REFERENCE           DESC_SCOPED_MP44
+LANG_ENGLISH        "The M.P.44 + Z.F.4 x4 is German marksman assault rifle. It was a variant equipped with standard German 4power Z.F.4 scope."
+
+REFERENCE           DESC_NAGANT
+LANG_ENGLISH        "The Nagant 1895 is Soviet revolver. Designed by E.Nagant and L.Nagant, it used an unique gas-seal system which filled the gap between cylinder and barrel to prevent propellant gases from escaping. This feature increased velocity of the shots and enabled the gun to be suppressed which is unusual for a revolver."
+
+REFERENCE           DESC_NAGANT_SD
+LANG_ENGLISH        "The Nagant 1895 + sil is Soviet suppressed revolver. Nagant revolver is one of very few revolvers that can be suppressed thanks to its gas-seal system."
+
+REFERENCE           DESC_P38
+LANG_ENGLISH        "The Walther P.38 is German selfloading pistol. Designed at Walther company, it was developed as a replacement for the costy (but still criterion meeting) P.08. The resulting weapon was quite an innovative and advanced design for the time which set the new standard in sidearms. It was the first locked-breech pistol that had a combined double and single action trigger (DA/SA). It also had a decocker and indicator of loaded chamber."
+
+REFERENCE           DESC_P38_SD
+LANG_ENGLISH        "The Walther P.38 + sil is German suppressed selfloading pistol. It is equiped with suppressor for service with covert operations."
+
+REFERENCE           DESC_PANZERSCHRECK_EARLY
+LANG_ENGLISH        "The Ofenrohr R.Pz.B.43 is German anti-tank rocket launcher. It is a first version of the PanzerSchreck series of weapons. Its design was based on the captured American Bazookas. But it used some original German features - it had a different ignition system and the rockets were also German construction. Its drawback was a strong front and back blast during firing. So the weapons were used only by specialized anti-tank troops and shooter had to wear gasmask and protective clothing."
+
+REFERENCE           DESC_PANZERFAUST
+LANG_ENGLISH        "The Panzerfaust 60 is German anti-tank grenade launcher. It was developed as a cheap and simple infantry anti-tank weapon. Unlike the PanzerSchreck series of weapons, it was used by all infantry troops for anti-tank defense and required single soldier to operate. Technically, it was a recoilless grenade launcher with HEAT warheads. Its very successful design influenced many postwar developments."
+
+REFERENCE           DESC_PANZERSCHRECK
+LANG_ENGLISH        "The Panzerschreck R.Pz.B.54 is German anti-tank rocket launcher. Development of the OfenRohr resulted in an improved version which was shorter, had better rockets with longer range, much more sophisticated sights and most importantly, the shooter no longer needed protective clothing or gasmask."
+
+REFERENCE           DESC_PPS42
+LANG_ENGLISH        "The PPS-42 Sudayev is Soviet sub-machine gun. Designed by A.Sudayev, it was intended as a cheaper and simpler equivalent to PPSh-41 with similar combat specifications during siege of Leningrad. The resulting weapon was actually better than PPSh-41 - it was more compact, handy and could be produced much faster at lower costs."
+
+REFERENCE           DESC_PPS43
+LANG_ENGLISH        "The PPS-43 Sudayev is Soviet sub-machine gun. It was a refined and final version of Sudayev's weapon replacing and improving the most crude parts."
+
+REFERENCE           DESC_PPSH
+LANG_ENGLISH        "The PPSh-41 Shpagin is Soviet sub-machine gun. Designed by G.Shpagin, it was intended as an inexpensive, simple and reliable sub-machine gun. It had large rate of fire, selective fire and high capacity drum magazine. Mechanically, it is one of the simplest military weapons. But its production still had quite some machined parts (this was addressed later by Sudayev's weapon). Yet it became one of the most successful sub-machine gun and a symbol."
+
+REFERENCE           DESC_PPSH_LATE
+LANG_ENGLISH        "The PPSh-41 Shpagin is Soviet sub-machine gun. A standard curved box magazine started to appear on late war PPSh-41 instead of the drum. The box magazine was lighter, much more reliable, faster to load and provided superior handhold grip."
+
+REFERENCE           DESC_PTRS41
+LANG_ENGLISH        "The PTRS-41 Simonov is Soviet anti-tank rifle. It was developed by S.G.Simonov as a selfloading alternative to a single shot Degtyaryov PTRD-41 anti-tank rifle. But it was harder to use, heavier, more costy and somewhat less reliable."
+
+REFERENCE           DESC_SHOTGUN
+LANG_ENGLISH        "The Winchester M1897 is American shotgun. Developed by Winchester for the war needs, especially for close quarter combat situations like trench, urban or jungle warfare. In this role the shotgun was impressively effective. The military version of the shotgun had some additional features - a bayonet lug and a perforated steel heat shield to protect shooter's hands from overheated barrel."
+
+REFERENCE           DESC_SPRINGFIELD_UNSCOPED
+LANG_ENGLISH        "The M1903 Springfield is American bolt-action rifle. After experience against excellent Spanish Mauser rifles, the Americans decided to adopt a rifle with similar features (high velocity round, strong bolt-action, stripper clip feeding). Developed by Springfield company, it was in fact an unlicensed Mauser design so the Americans had to pay royalties to Mauser company."
+
+REFERENCE           DESC_SPRINGFIELD_UNSCOPED_LATE
+LANG_ENGLISH        "The M1903A3 Springfield is American bolt-action rifle. Production of the M1 Garand rifle was not high enough for the growing US Army so it was decided to restart production of Sprinfield rifles. The new version had several changes in order to increase production and fulfill recent army requirements - it had new aperture sight, redesigned buttstock and several stamped parts."
+
+REFERENCE           DESC_SPRINGFIELD
+LANG_ENGLISH        "The M1903A4 Springfield + Weaver x2.5 is American bolt-action sniper rifle. It was the early sniper variant of the Springfield rifle. It had a reshaped buttstock and iron sights removed. Generally, it was considered inadequate because its standard 2.5power Weaver scope was unmature design and the rifle used ordinary serial production barrels which were not accurate enough."
+
+REFERENCE           DESC_SPRINGFIELD_LATE
+LANG_ENGLISH        "The M1903A4 Springfield + M81 x2.25 is American bolt-action sniper rifle. It was a late war sniper variant of the Springfield which was equiped with much better 2.25power M81 scope."
+
+REFERENCE           DESC_STEN
+LANG_ENGLISH        "The Stengun Mk.II is British sub-machine gun. Designed by R.V.Shepherd and H.J.Turpin at Enfield company, it was a simple and low cost war time weapon but with quite low reliability. It was developed after the shocking Allied experience with German extensive use of sub-machine guns."
+
+REFERENCE           DESC_STEN_LATE
+LANG_ENGLISH        "The Stengun Mk.V is British sub-machine gun. It was created as a refined and more precisely made variant featuring better sights, bayonet lug and wooden buttstocks and pistol grips."
+
+REFERENCE           DESC_STEN_SD
+LANG_ENGLISH        "The Stengun Mk.IIS + sil is British suppressed sub-machine gun. Suppressed version were extensivelly used by British Commandos during covert operations. It was generally considered to be one of the best suppressed weapons of the war. Its main drawbacks were reduced rate of fire and limited suppressor life. This led to recommendations to fire it in single shots only."
+
+REFERENCE           DESC_SVT40
+LANG_ENGLISH        "The SVT-40 Tokarev is Soviet selfloading rifle. Designed by F.Tokarev, it was a final design of Soviet selfloading rifle development. It was simple, reliable and robust rifle. Its genuine gas system proved itself to be excellent choice. However, it had quite poor accuracy and required more care and cleaning than other contemporary Soviet weapons."
+
+REFERENCE           DESC_SCOPED_SVT40
+LANG_ENGLISH        "The SVT-40 Tokarev + PU x3.5 is Soviet selfloading marksman rifle. Although the rifles had questionable accuracy, some of them were equiped with standard Soviet 3.5power PU scopes."
+
+REFERENCE           DESC_SW1917
+LANG_ENGLISH        "The Smith & Wesson M1917 is American revolver. Developed by Smith & Wesson company, it was adopted to supplement the production of the Colt M1911 in World War I. Some of these weapons were still in service during World War II."
+
+REFERENCE           DESC_THOMPSON_EARLY
+LANG_ENGLISH        "The M1928 Thompson is American sub-machine gun. It was a military version of the famous "Tommy Gun" by J.T.Thompson. It had provisions for both box and drum magazines, Cutts compensator, barrel with cooling fins and delayed blowback action with top mounted charging handle. Its drawbacks were poor accuracy, heavy weight and cumbersome reloading."
+
+REFERENCE           DESC_THOMPSON_LATE
+LANG_ENGLISH        "The M1A1 Thompson is American sub-machine gun. It is a further simplification to increase production rate and reduce costs."
+
+REFERENCE           DESC_THOMPSON
+LANG_ENGLISH        "The M1 Thompson is American sub-machine gun. It is a military version developed from US Army specifications. The resulting weapon had provisions only for box magazines, no compensator, barrel without any fins, simplified rear sights and pure blowback action with right-side mounted charging handle. These changes were made mainly to simplify the production."
+
+REFERENCE           DESC_TT30
+LANG_ENGLISH        "The TT-33 Tokarev is Soviet selfloading pistol. It was developed by F.Tokarev to replace the aging Nagant revolvers although it did not completely replaced them. It was a simple, robust and reliable sidearm which was loosely based on J.M.Browning's designs but with lot of original Soviet features."
+
+REFERENCE           DESC_WEBLEY
+LANG_ENGLISH        "The Webley Mk.VI is British revolver. Designed by Webley company, it proved itself in combat as a very reliable and hardy weapon, well suited to the mud and adverse conditions. It was one of first revolvers that used speedloaders (the "Prideaux Device")."
+
+REFERENCE           DESC_ZB26
+LANG_ENGLISH        "The ZB vz. 26 is Czechoslovakian light machine gun. This innovative and influental design designed by V.Holek had major impact on LMG design and experienced great export success. The famous British Brengun was a licensed version of this weapon. It was an irony of World War II that the original ZB vz. 26 was used by German Waffen SS while the Brengun stood against it in the British hands."
+
+// Back2Fronts info - hints (aka menu.str)
+
+REFERENCE           HINTS_TITLE
+LANG_ENGLISH        "Hints"
+
+REFERENCE           HINTS_INTRO
+LANG_ENGLISH        "Back2Fronts mod contains some unique features that may not be evident at first sight. Some of these features have a specific controls. Here is a list of these with a brief description how they work and what are they for."
+
+REFERENCE           HINTS_SAVE_LOAD
+LANG_ENGLISH        "Back2Fronts Save/Load Menu - it is located under Main Menu. If the player has lot of saved games it takes a while to load the menu. It works in the usual way. It enables the player to manually save and load a game position."
+
+REFERENCE           HINTS_OPTIONS
+LANG_ENGLISH        "Back2Fronts Options Menu - it is located under Options Menu (in Main Menu). It enables the player to configure non-combat game elements to a personnal preference."
+
+REFERENCE           HINTS_COMBATS
+LANG_ENGLISH        "Back2Fronts Combats Menu - it is located under Options Menu (in Main Menu). It enables the player to configure combat game elements to a personnal preference."
+
+REFERENCE           HINTS_SPRINT
+LANG_ENGLISH        "Back2Fronts Sprint - the player can sprint now. Player must be in a standing position and moving in order to execute sprint mode. Sprint by holding SHIFT while moving. While aiming, SHIFT holds your breath instead. Sprint is influenced by the weapon which is carried by player. Certain guns slow player down and with some heavy pieces it is impossible to sprint entirely."
+
+REFERENCE           HINTS_FIRE_MODE
+LANG_ENGLISH        "Back2Fronts Fire Mode - the player can switch between fire modes on weapons that allow that. Fire mode is also used to attach bayonets on semi-auto rifles. It can be executed by holding the USE button for 1 second."
+
+// Back2Fronts info - about (aka menu.str)
+
+REFERENCE           ABOUT_TITLE
+LANG_ENGLISH        "About"
+
+REFERENCE           ABOUT_INTRO
+LANG_ENGLISH        "Back2Fronts mod is a deep makeover of the vanilla CoD2. The aim of the mod is to bring much more intense, realistic and full battle experience. Mod gives you more options and more diversity both in your gameplay and customization. Prepare to experience a totally new perspective of CoD2 game."
+
+REFERENCE           ABOUT_FEATURES
+LANG_ENGLISH        "The mod features more than 100 new and reworked authentic weapons, new Allied and Axis characters like German Paratroopers and Waffen SS, a redefined original SP campaign and 8 new SP missions from which one is played for Germans."
+
+REFERENCE           ABOUT_IMPROVEMENTS
+LANG_ENGLISH        "To support the overall feeling, the mod adds and reworks majority of aspects - from UI graphics, effects and skins to sounds, models and animations."
+
+
+ENDMARKER
+

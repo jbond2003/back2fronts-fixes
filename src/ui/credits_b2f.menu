@@ -1,0 +1,630 @@
+#include "ui/menudef.h"
+
+// Options XY position (for handy development)
+#define B2F_ALPHABETA			245 130
+#define B2F_DETAILED_INFO		615 430 360 150
+
+#define B2F_DEVELOPERS			32 150
+#define B2F_DEVELOPER_1			42 170
+#define B2F_DEVELOPER_2			42 181
+#define B2F_DEVELOPER_3			42 192
+#define B2F_DEVELOPER_4			42 203
+#define B2F_DEVELOPER_5			42 214
+#define B2F_DEVELOPER_6			42 225
+#define B2F_DEVELOPER_7			42 236
+#define B2F_DEVELOPER_8			42 247
+#define B2F_DEVELOPER_9			42 258
+#define B2F_DEVELOPER_10		42 269
+#define B2F_DEVELOPER_11		42 280
+#define B2F_DEVELOPER_12		42 291
+#define B2F_DEVELOPER_13		42 302
+#define B2F_DEVELOPER_14		42 313
+#define B2F_DEVELOPER_15		42 324
+#define B2F_DEVELOPER_16		42 335
+//#define B2F_DEVELOPER_17		42 346
+//#define B2F_DEVELOPER_18		42 357
+//#define B2F_DEVELOPER_19		42 368
+//#define B2F_DEVELOPER_20		42 379
+
+#define B2F_SPECIAL_THANKS		372 150
+#define B2F_SPECIAL_THANK_1		382 170
+#define B2F_SPECIAL_THANK_2		382 181
+#define B2F_SPECIAL_THANK_3		382 192
+#define B2F_SPECIAL_THANK_4		382 203
+#define B2F_SPECIAL_THANK_5		382 214
+#define B2F_SPECIAL_THANK_6		382 225
+#define B2F_SPECIAL_THANK_7		382 236
+#define B2F_SPECIAL_THANK_8		382 247
+#define B2F_SPECIAL_THANK_9		382 258
+#define B2F_SPECIAL_THANK_10		382 269
+#define B2F_SPECIAL_THANK_11		382 280
+#define B2F_SPECIAL_THANK_12		382 291
+#define B2F_SPECIAL_THANK_13		382 302
+#define B2F_SPECIAL_THANK_14		382 313
+#define B2F_SPECIAL_THANK_15		382 324
+#define B2F_SPECIAL_THANK_16		382 335
+#define B2F_SPECIAL_THANK_17		382 346
+#define B2F_SPECIAL_THANK_18		382 357
+#define B2F_SPECIAL_THANK_19		382 368
+#define B2F_SPECIAL_THANK_20		382 379
+
+// Back2Fronts credits menu
+{
+menuDef
+{
+	name credits_b2f
+	fullScreen 0
+	rect 0 0 640 480
+	focusColor GLOBAL_FOCUSED_COLOR							// Menu focus color for text and items
+	soundloop ""
+	onOpen
+	{
+		setitemcolor fadebox backcolor 1 0 0 1;
+//		play "music_mainmenu";
+		fadein fadebox ;
+//		setdvar ui_background "logo_b2fcredits";
+		setdvar ui_logo_show "0";
+		setdvar ui_version_show "1";
+		setdvar ui_background_gradient_show "0";
+		setdvar ui_separator_show "0";
+	}
+	onClose
+	{
+//		open main_text;
+//		close credits_b2f;
+	}
+	onESC
+	{
+		close credits_b2f;
+		open main_text;
+	}
+
+	// Back2Fronts logos
+	itemDef
+	{
+		name back2fronts_creditslogo
+		style			WINDOW_STYLE_SHADER
+		rect			0 0 640 480 4 4
+		background		logo_b2fcredits
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_logo
+		visible			1
+		rect			192 60 256 64					// Original: 512 128
+		origin			0 0
+		style			WINDOW_STYLE_SHADER
+		background		"logoback2fronts"
+		decoration
+	}
+
+	// Back2Fronts credits header
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin			HEADER_ORIGIN
+		rect			0 0 50 50
+		forecolor		1 1 1 1
+		text			"@B2FMENU_CREDITS_TITLE"
+		textfont		UI_FONT_NORMAL
+		textscale		HEADER_SIZE
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts alphabeta ordering
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin			B2F_ALPHABETA
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_ALPHABETA"
+		textfont		UI_FONT_NORMAL
+		textscale		.26
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts developers header
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin			B2F_DEVELOPERS
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_DEVELOPERS"
+		textfont		UI_FONT_NORMAL
+		textscale		.4
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts developers
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_1
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_CROWHITEWOLF"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_2
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_ESTONIAN"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_3
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_HEAVYMETAL"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_4
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_JESSEJOYDB"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+  	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_5
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_MCH2207CZ"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+  	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_6
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_PCAPAOLO"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_7
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_PERSONASC"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_8
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_PERUN58"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_9
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_SPLINT_CELL"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_10
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TOMALLA"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_11
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TORRE"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_12
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TRIBY"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_13
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_VASSILITZAISEV"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_14
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_WARCRIMES"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_15
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_WICOPP"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_DEVELOPER_16
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_XXXCYCLONEXXX"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts special thanks header
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin			B2F_SPECIAL_THANKS
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_SPECIAL_THANKS"
+		textfont		UI_FONT_NORMAL
+		textscale		.4
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts special thanks
+  	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_1
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_ALUCARD"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_2
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_BABYCOP"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_3
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_DIEGOLOGIC"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_4
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_GERICEMAN"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_5
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_JAKOB93"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_6
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_KNIFEINFACE"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_7
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_LEONBRINKMANN"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_8
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_MEESHMAN"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_9
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_PLEIADES"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_10
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_POINTY"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_11
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_ACE008"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_12
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_SOULWAX"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_13
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_SUPERGUN11"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_14
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TAINTXS"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_15
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TITOPRICUS"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_16
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_TOMBMX"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_17
+		forecolor		.9 .9 .9 .9
+		text			"@B2FMENU_CREDITS_YORKSHIRERIFLES"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	// zzz_b2f_weapon_fix: 1.1 fix 23, extra credits
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_18
+		forecolor		.9 .9 .9 .9
+		text			"65kawasaki"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	// zzz_b2f_weapon_fix: 1.1 fix 23, extra credits
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_19
+		forecolor		.9 .9 .9 .9
+		text			"Aidas2"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+	// zzz_b2f_weapon_fix: 1.1 fix 23, extra credits
+	itemDef
+	{
+		name back2fronts_credits
+		type			ITEM_TYPE_TEXT
+		origin 			B2F_SPECIAL_THANK_20
+		forecolor		.9 .9 .9 .9
+		text			"Chopin"
+		textfont		UI_FONT_NORMAL
+		textscale		.2
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts backbutton
+	itemDef
+	{
+		name back
+		text "@MENU_BACK"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle 3
+		rect 32 380 150 20
+		textalign 0
+		textscale .4
+		textalignx 0
+		textaligny 20
+		forecolor .9 .9 .9 .9
+		visible 1
+		textfont UI_FONT_NORMAL
+
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			open main_text;
+			close credits_b2f;
+			play "mouse_click";
+//			exec "loadgame_continue";
+		}
+	}
+}
+
+}

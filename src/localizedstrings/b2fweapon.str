@@ -1,0 +1,472 @@
+// Note to translators:
+// If a sentence is the same in your language then please change it to "#same"
+//
+// eg:
+// LANG_ENGLISH  "HALT"
+// LANG_GERMAN   "#same"
+//
+// (This is so we can tell which strings have been signed-off as ok to be the same words for QA
+//  and because we do not store duplicate strings, which will then get exported again next time
+//  as being untranslated.)
+//
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+FILENOTES           "Strings used in the weapon settings go in this file."
+
+// Back2Fronts AI overlay description (aka weapon.str)
+
+REFERENCE           SIDEARM								// Pistols or revolvers
+LANG_ENGLISH        "Sidearm"
+
+REFERENCE           SUBMACHINEGUNNER							// Sub-machine guns
+LANG_ENGLISH        "Sub-Machine Gunner"
+
+REFERENCE           RIFLEMAN								// Bolt-action or semi-auto or full-auto rifles
+LANG_ENGLISH        "Rifleman"
+
+REFERENCE           MARKSMAN								// Semi-auto or full-auto scoped rifles
+LANG_ENGLISH        "Marksman"
+
+REFERENCE           SNIPER								// Bolt-action scoped rifles
+LANG_ENGLISH        "Sniper"
+
+REFERENCE           SUPPORTGUNNER							// Machine guns
+LANG_ENGLISH        "Machine Gunner"
+
+REFERENCE           ANTITANKER								// Anti-tank rocket launchers, anti-tank rifles
+LANG_ENGLISH        "Anti-Tank"
+
+REFERENCE           SHOTGUNNER								// Shotguns
+LANG_ENGLISH        "Shotgunner"
+
+REFERENCE           FLAMETHROWERGUNNER							// Flamethrowers
+LANG_ENGLISH        "Flamethrower"
+
+REFERENCE           ARMYENGINEER							// Script
+LANG_ENGLISH        "Engineer"
+
+REFERENCE           MEDICPLACEHOLDER							// Script
+LANG_ENGLISH        "Medic"
+
+// Back2Fronts grenade HUD description (aka weapon.str)
+
+REFERENCE           FRAGGRENADE
+LANG_ENGLISH        "Explosive"
+
+REFERENCE           SMOKEGRENADE
+LANG_ENGLISH        "Special"
+
+// Back2Fronts fire mode HUD description (aka weapon.str)
+
+REFERENCE           SEMIAUTO
+LANG_ENGLISH        "semi-auto"
+
+REFERENCE           FULLAUTO
+LANG_ENGLISH        "full-auto"
+
+REFERENCE           SLOWAUTO
+LANG_ENGLISH        "slow-auto"
+
+REFERENCE           FASTAUTO
+LANG_ENGLISH        "fast-auto"
+
+REFERENCE           SINGLESHOTS
+LANG_ENGLISH        "single-shots"
+
+REFERENCE           CONTINUOUS
+LANG_ENGLISH        "continuous"
+
+// Back2Fronts misc HUD description (aka weapon.str)
+
+REFERENCE           HOLDPIN
+LANG_ENGLISH        "Hold-Pin"
+
+REFERENCE           COOKOFF
+LANG_ENGLISH        "Cook-Off"
+
+REFERENCE           NO_AMMO
+LANG_ENGLISH        "Ammo Depleted"
+
+REFERENCE           NO_FRAG_GRENADE
+LANG_ENGLISH        "Explosives Depleted"
+
+REFERENCE           NO_SMOKE_GRENADE
+LANG_ENGLISH        "Specials Depleted"
+
+REFERENCE           DEFAULTWEAPON
+LANG_ENGLISH        "Default Weapon"
+
+// Back2Fronts weapon name (aka weapon.str)
+
+REFERENCE           30CAL
+LANG_ENGLISH        "M1919A6 Browning"
+
+REFERENCE           AVT40
+LANG_ENGLISH        "AVT-40 Tokarev"
+
+REFERENCE           BAR
+LANG_ENGLISH        "BAR M1918A2"
+
+REFERENCE           BAZOOKA
+LANG_ENGLISH        "M1 Bazooka"
+
+REFERENCE           BERETTA
+LANG_ENGLISH        "Beretta M34"
+
+REFERENCE           BINOCULARS
+LANG_ENGLISH        "Binoculars"
+
+REFERENCE           BINOCULARSAMERICAN
+LANG_ENGLISH        "M3 Binoculars"
+
+REFERENCE           BINOCULARSBRITISH
+LANG_ENGLISH        "No.II Binoculars"
+
+REFERENCE           BINOCULARSRUSSIAN
+LANG_ENGLISH        "RKKA Binoculars"
+
+REFERENCE           BINOCULARSGERMAN
+LANG_ENGLISH        "Dienstglas Binoculars"
+
+REFERENCE           BREDA
+LANG_ENGLISH        "Breda Mod.30"
+
+REFERENCE           BREN
+LANG_ENGLISH        "Brengun Mk.II"
+
+REFERENCE           C96
+LANG_ENGLISH        "Mauser C.96"
+
+REFERENCE           CARCANO
+LANG_ENGLISH        "Mannlicher-Carcano Mod.91"
+
+REFERENCE           CARCANOBAYONET
+LANG_ENGLISH        "Mannlicher-Carcano Mod.91 + bayo"
+
+REFERENCE           COLT45
+LANG_ENGLISH        "Colt M1911A1"
+
+REFERENCE           DELISLE
+LANG_ENGLISH        "De Lisle C.C."
+
+REFERENCE           DOUBLEBARREL
+LANG_ENGLISH        "Double-barrel"
+
+REFERENCE           DP28
+LANG_ENGLISH        "DP-27 Degtyaryov"
+
+REFERENCE           LEEENFIELD
+LANG_ENGLISH        "Lee-Enfield No.4 Mk.I"
+
+REFERENCE           LEEENFIELDBAYONET
+LANG_ENGLISH        "Lee-Enfield No.4 Mk.I + bayo"
+
+REFERENCE           SCOPEDLEEENFIELD
+LANG_ENGLISH        "Lee-Enfield No.4 Mk.IT + No.32 x3"
+
+REFERENCE           FG42
+LANG_ENGLISH        "F.G.42G + Z.F.4 x4"
+
+REFERENCE           FG42EARLY
+LANG_ENGLISH        "F.G.42E + Z.F.G.42 x4"
+
+REFERENCE           FG42UNSCOPEDEARLY
+LANG_ENGLISH        "F.G.42E"
+
+REFERENCE           FG42UNSCOPED
+LANG_ENGLISH        "F.G.42G"
+
+REFERENCE           FLAMMENWERFER35
+LANG_ENGLISH        "Flammenwerfer 35"
+
+REFERENCE           G41
+LANG_ENGLISH        "G.41(W)"
+
+REFERENCE           G41BAYONET
+LANG_ENGLISH        "G.41(W) + bayo"
+
+REFERENCE           G43
+LANG_ENGLISH        "G.43"
+
+REFERENCE           SCOPEDG43
+LANG_ENGLISH        "G.43 + Z.F.4 x4"
+
+REFERENCE           GREASEGUN
+LANG_ENGLISH        "M3 Greasegun"
+
+REFERENCE           HDPISTOL
+LANG_ENGLISH        "High-Standard HD"
+
+REFERENCE           HDPISTOLSD
+LANG_ENGLISH        "High-Standard HD + sil"
+
+REFERENCE           HP1935
+LANG_ENGLISH        "Browning High Power"
+
+REFERENCE           KAR98K
+LANG_ENGLISH        "Mauser K98k"
+
+REFERENCE           KAR98KBAYONET
+LANG_ENGLISH        "Mauser K98k + bayo"
+
+REFERENCE           SCOPEDKAR98KEARLY
+LANG_ENGLISH        "Mauser K98k + Z.F.41 x1.5"
+
+REFERENCE           SCOPEDKAR98K
+LANG_ENGLISH        "Mauser K98k + Zielvier x4"
+
+REFERENCE           LUGER
+LANG_ENGLISH        "Parabellum P.08"
+
+REFERENCE           LUGERSD
+LANG_ENGLISH        "Parabellum P.08 + sil"
+
+REFERENCE           M1A1CARBINE
+LANG_ENGLISH        "M1A1 Carbine"
+
+REFERENCE           M1CARBINE
+LANG_ENGLISH        "M1 Carbine"
+
+REFERENCE           M1GARAND
+LANG_ENGLISH        "M1 Garand"
+
+REFERENCE           M1GARANDBAYONET
+LANG_ENGLISH        "M1 Garand + bayo"
+
+REFERENCE           SCOPEDM1GARAND
+LANG_ENGLISH        "M1C Garand + M81 x2.25"
+
+REFERENCE           M1A1BAZOOKA
+LANG_ENGLISH        "M1A1 Bazooka"
+
+REFERENCE           M2CARBINE
+LANG_ENGLISH        "M2 Carbine"
+
+REFERENCE           M2FLAMETHROWER
+LANG_ENGLISH        "M2 Flamethrower"
+
+REFERENCE           M9BAZOOKA
+LANG_ENGLISH        "M9 Bazooka"
+
+REFERENCE           MAB38
+LANG_ENGLISH        "Beretta MAB38A"
+
+REFERENCE           MG34
+LANG_ENGLISH        "M.G.34"
+
+REFERENCE           MG42
+LANG_ENGLISH        "M.G.42"
+
+REFERENCE           MOSINNAGANTAMMO
+LANG_ENGLISH        "Ammo"
+
+REFERENCE           MOSINNAGANT
+LANG_ENGLISH        "Mosin-Nagant 1891/30"
+
+REFERENCE           MOSINNAGANTBAYONET
+LANG_ENGLISH        "Mosin-Nagant 1891/30 + bayo"
+
+REFERENCE           SCOPEDMOSINNAGANT
+LANG_ENGLISH        "Mosin-Nagant 1891/30 + PU x3.5"
+
+REFERENCE           MP38
+LANG_ENGLISH        "M.P.38"
+
+REFERENCE           MP40
+LANG_ENGLISH        "M.P.40"
+
+REFERENCE           MP41
+LANG_ENGLISH        "M.P.41"
+
+REFERENCE           MP44
+LANG_ENGLISH        "M.P.44"
+
+REFERENCE           SCOPEDMP44
+LANG_ENGLISH        "M.P.44 + Z.F.4 x4"
+
+REFERENCE           NAGANT
+LANG_ENGLISH        "Nagant 1895"
+
+REFERENCE           NAGANTSD
+LANG_ENGLISH        "Nagant 1895 + sil"
+
+REFERENCE           NO2LIFEBUOY
+LANG_ENGLISH        "No.2 Lifebuoy"
+
+REFERENCE           P38
+LANG_ENGLISH        "Walther P.38"
+
+REFERENCE           P38SD
+LANG_ENGLISH        "Walther P.38 + sil"
+
+REFERENCE           PANZERSCHRECKEARLY
+LANG_ENGLISH        "Ofenrohr R.Pz.B.43"
+
+REFERENCE           PANZERFAUST
+LANG_ENGLISH        "Panzerfaust 60"
+
+REFERENCE           PANZERSCHRECK
+LANG_ENGLISH        "Panzerschreck R.Pz.B.54"
+
+REFERENCE           PPS42
+LANG_ENGLISH        "PPS-42 Sudayev"
+
+REFERENCE           PPS43
+LANG_ENGLISH        "PPS-43 Sudayev"
+
+REFERENCE           PPSH
+LANG_ENGLISH        "PPSh-41 Shpagin"
+
+REFERENCE           PTRS41
+LANG_ENGLISH        "PTRS-41 Simonov"
+
+REFERENCE           ROKS2
+LANG_ENGLISH        "Ognemjot ROKS-2"
+
+REFERENCE           SHOTGUN
+LANG_ENGLISH        "Winchester M1897"
+
+REFERENCE           SPRINGFIELDUNSCOPED
+LANG_ENGLISH        "M1903 Springfield"
+
+REFERENCE           SPRINGFIELDUNSCOPEDBAYONET
+LANG_ENGLISH        "M1903 Springfield + bayo"
+
+REFERENCE           SPRINGFIELDUNSCOPEDLATE
+LANG_ENGLISH        "M1903A3 Springfield"
+
+REFERENCE           SPRINGFIELDUNSCOPEDLATEBAYONET
+LANG_ENGLISH        "M1903A3 Springfield + bayo"
+
+REFERENCE           SPRINGFIELD
+LANG_ENGLISH        "M1903A4 Springfield + Weaver x2.5"
+
+REFERENCE           SPRINGFIELDLATE
+LANG_ENGLISH        "M1903A4 Springfield + M81 x2.25"
+
+REFERENCE           STEN
+LANG_ENGLISH        "Stengun Mk.II"
+
+REFERENCE           STENLATE
+LANG_ENGLISH        "Stengun Mk.V"
+
+REFERENCE           STENSD
+LANG_ENGLISH        "Stengun Mk.IIS + sil"
+
+REFERENCE           SVT40
+LANG_ENGLISH        "SVT-40 Tokarev"
+
+REFERENCE           SVT40BAYONET
+LANG_ENGLISH        "SVT-40 Tokarev + bayo"
+
+REFERENCE           SCOPEDSVT40
+LANG_ENGLISH        "SVT-40 Tokarev + PU x3.5"
+
+REFERENCE           SW1917
+LANG_ENGLISH        "Smith & Wesson M1917"
+
+REFERENCE           THOMPSONEARLY
+LANG_ENGLISH        "M1928 Thompson"
+
+REFERENCE           THOMPSONLATE
+LANG_ENGLISH        "M1A1 Thompson"
+
+REFERENCE           THOMPSON
+LANG_ENGLISH        "M1 Thompson"
+
+REFERENCE           TT30
+LANG_ENGLISH        "TT-33 Tokarev"
+
+REFERENCE           WEBLEY
+LANG_ENGLISH        "Webley Mk.VI"
+
+REFERENCE           ZB26
+LANG_ENGLISH        "ZB vz. 26"
+
+REFERENCE           ANM8_SMOKE_GRENADE
+LANG_ENGLISH        "AN M8 smoke"
+
+REFERENCE           ANM18_GREEN_SMOKE
+LANG_ENGLISH        "AN M18 green smoke"
+
+REFERENCE           ANM18_RED_SMOKE
+LANG_ENGLISH        "AN M18 red smoke"
+
+REFERENCE           ANM18_YELLOW_SMOKE
+LANG_ENGLISH        "AN M18 yellow smoke"
+
+REFERENCE           DIAKANOV
+LANG_ENGLISH        "Diakanov 30 launcher"
+
+REFERENCE           EIHANDGRANATE
+LANG_ENGLISH        "Eihandgranate 39 attack"
+
+REFERENCE           F1_FRAG_GRENADE
+LANG_ENGLISH        "F1 frag"
+
+REFERENCE           GAMMON
+LANG_ENGLISH        "No.82 Gammon bomb"
+
+REFERENCE           GEBALTELADUNG
+LANG_ENGLISH        "Gebalte ladung"
+
+REFERENCE           GERMANGRENADE
+LANG_ENGLISH        "Stielhandgranate 24 attack"
+
+REFERENCE           GERMANGRENADEBAG
+LANG_ENGLISH        "Stielhandgranate 24 bag"
+
+REFERENCE           GERMANGRENADEFRAG
+LANG_ENGLISH        "Stielhandgranate 24 frag"
+
+REFERENCE           M2FRAGGRENADE
+LANG_ENGLISH        "Mk.II Pineapple frag"
+
+REFERENCE           M7_LAUNCHER
+LANG_ENGLISH        "M7 launcher"
+
+REFERENCE           M14_THERMITE_GRENADE
+LANG_ENGLISH        "AN M14 Thermite"
+
+REFERENCE           MK1_FRAG_GRENADE
+LANG_ENGLISH        "No.36M Mills bomb"
+
+REFERENCE           MOLOTOVCOCTAIL
+LANG_ENGLISH        "Molotov"
+
+REFERENCE           NEBELHANDGRANATE
+LANG_ENGLISH        "Nebelhandgranate 39B smoke"
+
+REFERENCE           NEBELKERZE
+LANG_ENGLISH        "Nebelkerze 39B smoke"
+
+REFERENCE           NO1_DISCHARGER
+LANG_ENGLISH        "No.1 discharger"
+
+REFERENCE           NO69_ATTACK_GRENADE
+LANG_ENGLISH        "No.69 attack"
+
+REFERENCE           NO77_WP_SMOKE_GRENADE
+LANG_ENGLISH        "No.77 smoke"
+
+REFERENCE           POTATO
+LANG_ENGLISH        "Potato"
+
+REFERENCE           RGD1_SMOKE_GRENADE
+LANG_ENGLISH        "RGD-1 smoke"
+
+REFERENCE           RUSSIANGRENADE
+LANG_ENGLISH        "RGD-33 frag"
+
+REFERENCE           RUSSIANGRENADEATTACK
+LANG_ENGLISH        "RGD-33 attack"
+
+REFERENCE           SATCHELCHARGE
+LANG_ENGLISH        "Satchel charge"
+
+REFERENCE           SCHIESSBECHER
+LANG_ENGLISH        "Schiessbecher 42 launcher"
+
+
+ENDMARKER
+

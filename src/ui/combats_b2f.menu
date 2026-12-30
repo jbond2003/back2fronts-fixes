@@ -1,0 +1,2869 @@
+#include "ui/menudef.h"
+
+// Options XY position (for handy development)
+#define B2F_COMBAT1			0 0
+#define B2F_COMBAT2			0 37						// Original: 0 15
+#define B2F_COMBAT3			0 67						// Original: 0 45
+#define B2F_COMBAT4			0 97						// Original: 0 75
+#define B2F_COMBAT5			0 127						// Original: 0 105
+#define B2F_COMBAT6			0 150
+#define B2F_COMBAT7			0 165
+#define B2F_COMBAT8			0 180
+#define B2F_COMBAT9			0 195
+#define B2F_COMBAT10			0 210
+#define B2F_COMBAT11			0 225
+#define B2F_COMBAT12			0 240
+#define B2F_COMBAT13			0 255
+#define B2F_COMBAT14			0 270						// zzz_b2f_weapon_fix: silenced weapons option
+//#define B2F_COMBAT15			0 285
+
+#define B2F_RESTORE_SETTINGS		50 430
+#define GAME_RESTORE_SETTINGS		225 430
+
+#define SELFLAG_X1			15
+#define SELFLAG_X2			95
+#define SELFLAG_X3			175
+#define SELFLAG_X4			255
+#define SELFLAG_Y			15
+#define SELFLAG_SIZE			80 10
+
+#define SELWEAP_X1			10
+#define SELWEAP_X2			90
+#define SELWEAP_X3			170
+#define SELWEAP_X4			250
+#define SELWEAP_Y1			20
+#define SELWEAP_Y2			50
+#define SELWEAP_Y3			80
+#define SELWEAP_Y4			110
+#define SELWEAP_SIZE			90 45
+
+#define SELNADE_X1			40
+#define SELNADE_X2			120
+#define SELNADE_X3			200
+#define SELNADE_X4			280
+#define SELNADE_Y3			85
+#define SELNADE_Y4			115
+#define SELNADE_SIZE			30 30
+
+// Back2Fronts combats menu
+{
+menuDef
+{
+	name combats_b2f
+	fullScreen 0
+	rect OPTIONS_WINDOW_POS OPTIONS_WINDOW_SIZE					// Size and position of the menu
+	focusColor GLOBAL_FOCUSED_COLOR							// Menu focus color for text and items
+	soundloop ""
+	onOpen
+	{
+		uiScript loadControls
+		uiScript getLanguage;
+		setdvar ui_background_gradient_show "1";
+		hide b2fdefaultspopup;
+		hide gamedefaultspopup;
+		show grpControls;
+	}
+	onClose
+	{
+	}
+	onESC
+	{
+		close options_menu;
+	}
+
+	// Back2Fronts logos
+	itemDef
+	{
+		name back2fronts_combats
+		group grpControls
+		visible			1
+		rect			80 60 256 64					// Original: 512 128
+		origin			0 0
+		style			WINDOW_STYLE_SHADER
+		background		"logoback2fronts"
+		decoration
+	}
+
+	// Back2Fronts combats header
+	itemDef
+	{
+		name back2fronts_combats
+		group grpControls
+		type			ITEM_TYPE_TEXT
+		origin			HEADER_ORIGIN
+		forecolor		1 1 1 1
+		text			"@B2FMENU_COMBATS"
+		textfont		UI_FONT_NORMAL
+		textscale		HEADER_SIZE
+		visible			1
+		decoration
+	}
+
+	// Back2Fronts selection title
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type		ITEM_TYPE_TEXT
+		text		"@B2FMENU_SWITCH_LOADOUT"
+		rect		B2F_COMBAT1 1 13
+		origin		OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its prime
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_prime_us"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 "" 6 "" 7 "" 8 "" 9 "" 10 "" 11 "" 12 "" 13 "" 14 "" 15 }
+		rect 15 28 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its prime
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_prime_br"
+		dvarFloatList { "" 1 "" 4 "" 7 "" 8 "" 9 "" 11 "" 13 "" 15 }
+		rect 95 28 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		dvartest "b2f_silenced"
+		hideDvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its prime (silenced weapons on)
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_prime_br"
+		dvarFloatList { "" 1 "" 4 "" 7 "" 8 "" 9 "" 10 "" 11 "" 12 "" 13 "" 15 }
+		rect 95 28 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		dvartest "b2f_silenced"
+		showDvar { "1" }
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its prime
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_prime_ru"
+		dvarFloatList { "" 1 "" 2 "" 4 "" 6 "" 7 "" 8 "" 9 "" 10 "" 11 "" 13 "" 15 }
+		rect 175 28 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its prime
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_prime_de"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 "" 6 "" 7 "" 8 "" 9 "" 10 "" 11 "" 12 "" 13 "" 14 "" 15 }
+		rect 255 28 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its sec
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_sec_us"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 15 58 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its sec
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_sec_br"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 95 58 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its sec
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_sec_ru"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 175 58 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its sec
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_sec_de"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 255 58 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its nade
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_nade_us"
+		dvarFloatList { "" 1 "" 3 "" 4 "" 5 }
+		rect 15 88 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its nade
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_nade_br"
+		dvarFloatList { "" 1 "" 3 "" 4 "" 5 }
+		rect 95 88 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its nade
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_nade_ru"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 175 88 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its nade
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_nade_de"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 255 88 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its smoke
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_smoke_us"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 15 118 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its smoke
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_smoke_br"
+		dvarFloatList { "" 1 "" 2 "" 3 "" 4 "" 5 }
+		rect 95 118 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its smoke
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_smoke_ru"
+		dvarFloatList { "" 1 "" 5 }
+		rect 175 118 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+	// zzz_b2f_weapon_fix: click this nation's picture to change only its smoke
+	itemDef
+	{
+		name back2fronts_loadout
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_smoke_de"
+		dvarFloatList { "" 1 "" 3 "" 5 }
+		rect 255 118 80 30
+		origin OPTIONS_ITEM_ORIGIN
+		style WINDOW_STYLE_EMPTY
+		forecolor OPTIONS_CONTROL_FORECOLOR
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+		}
+	}
+
+	// Back2Fronts selection flags
+	itemDef
+	{
+		name back2fronts_loadout_gfx
+		group grpControls
+		visible			1
+		rect			SELFLAG_X1 SELFLAG_Y SELFLAG_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+		style			WINDOW_STYLE_SHADER
+		background		"weapon_us"
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_loadout_gfx
+		group grpControls
+		visible			1
+		rect			SELFLAG_X2 SELFLAG_Y SELFLAG_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+		style			WINDOW_STYLE_SHADER
+		background		"weapon_brit"
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_loadout_gfx
+		group grpControls
+		visible			1
+		rect			SELFLAG_X3 SELFLAG_Y SELFLAG_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+		style			WINDOW_STYLE_SHADER
+		background		"weapon_ussr"
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_loadout_gfx
+		group grpControls
+		visible			1
+		rect			SELFLAG_X4 SELFLAG_Y SELFLAG_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+		style			WINDOW_STYLE_SHADER
+		background		"weapon_ge"
+
+		decoration
+	}
+
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_springfield_unscoped"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfield"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_nagant"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_kar98"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_springfield_unscoped_late"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfield"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_svt40"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_g41"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m1garand"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfield"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_svt40"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_g43"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_springfield"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfieldscoped"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_nagantscoped"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_kar98scoped_early"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_springfield_late"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfieldscoped"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_nagantscoped"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_kar98scoped"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m1garandscoped"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "6" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_enfieldscoped"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "6" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_svt40scoped"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "6" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_g43scoped"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "6" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_thompson"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "7" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_thompson_early"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "7" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_ppsh"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "7" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mp38"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "7" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_thompson_late"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "8" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_thompson"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "8" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_ppsh_late"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "8" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mp40"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "8" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_greasegun"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "9" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_sten"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "9" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_pps42"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "9" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mp41"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "9" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m1carbine"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "10" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_sten_sd"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "10" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_pps43"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "10" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mp44"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "10" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m2carbine"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "11" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_sten_late"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "11" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_avt40"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "11" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_fg42_unscoped_early"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "11" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_bar_early"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "12" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_delisle"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "12" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_avt40"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "12" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_fg42_unscoped"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "12" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_bar"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "13" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_bren"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "13" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_dp28"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "13" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mg34"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "13" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_30cal"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "14" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_bren"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "14" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_dp28"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "14" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_mg42"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "14" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_prime_us"
+		showDvar { "15" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_prime_br"
+		showDvar { "15" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_prime_ru"
+		showDvar { "15" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y1 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_prime_de"
+		showDvar { "15" }
+	}
+
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_sw1917"
+		decoration
+		dvartest "b2f_sec_us"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_webley"
+		decoration
+		dvartest "b2f_sec_br"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_nagant1895"
+		decoration
+		dvartest "b2f_sec_ru"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_luger"
+		decoration
+		dvartest "b2f_sec_de"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_colt"
+		decoration
+		dvartest "b2f_sec_us"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_hp1935"
+		decoration
+		dvartest "b2f_sec_br"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_tt30"
+		decoration
+		dvartest "b2f_sec_ru"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_p38"
+		decoration
+		dvartest "b2f_sec_de"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m1a1bazooka"
+		decoration
+		dvartest "b2f_sec_us"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_bazooka"
+		decoration
+		dvartest "b2f_sec_br"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_ptrs41"
+		decoration
+		dvartest "b2f_sec_ru"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_panzerfaust"
+		decoration
+		dvartest "b2f_sec_de"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m9bazooka"
+		decoration
+		dvartest "b2f_sec_us"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_m1a1bazooka"
+		decoration
+		dvartest "b2f_sec_br"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_panzerfaust"
+		decoration
+		dvartest "b2f_sec_ru"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_panzerschreck_early"
+		decoration
+		dvartest "b2f_sec_de"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_sec_us"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_sec_br"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_sec_ru"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y2 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_sec_de"
+		showDvar { "5" }
+	}
+
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_grenade_c.tga"
+		decoration
+		dvartest "b2f_nade_us"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@british_grenade_c.tga"
+		decoration
+		dvartest "b2f_nade_br"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@russian_grenade_c.tga"
+		decoration
+		dvartest "b2f_nade_ru"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@steilhandgrenate_frag_c.tga"
+		decoration
+		dvartest "b2f_nade_de"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_grenade_c.tga"
+		decoration
+		dvartest "b2f_nade_us"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@british_grenade_c.tga"
+		decoration
+		dvartest "b2f_nade_br"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@russian_attackgrenade_c.tga"
+		decoration
+		dvartest "b2f_nade_ru"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@steilhandgrenate_c.tga"
+		decoration
+		dvartest "b2f_nade_de"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m14thermite_c.tga"
+		decoration
+		dvartest "b2f_nade_us"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@brit_attackgrenade_c.tga"
+		decoration
+		dvartest "b2f_nade_br"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@molotov_c.tga"
+		decoration
+		dvartest "b2f_nade_ru"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@eihandgrenate_c.tga"
+		decoration
+		dvartest "b2f_nade_de"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@satchelcharge_c.tga"
+		decoration
+		dvartest "b2f_nade_us"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@gammonbomb_c.tga"
+		decoration
+		dvartest "b2f_nade_br"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@f_1_c.tga"
+		decoration
+		dvartest "b2f_nade_ru"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y3 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@gebalteladung_c.tga"
+		decoration
+		dvartest "b2f_nade_de"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y3 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_nade_us"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y3 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_nade_br"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y3 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_nade_ru"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y3 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_nade_de"
+		showDvar { "5" }
+	}
+
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"hud_us_smokegrenade_c"
+		decoration
+		dvartest "b2f_smoke_us"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@brit_smoke_grenade_c.tga"
+		decoration
+		dvartest "b2f_smoke_br"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@rus_smoke_grenade_c.tga"
+		decoration
+		dvartest "b2f_smoke_ru"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@nebelhandgrenate_c.tga"
+		decoration
+		dvartest "b2f_smoke_de"
+		showDvar { "1" "" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smoke_c.tga"
+		decoration
+		dvartest "b2f_smoke_us"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smoke_c.tga"
+		decoration
+		dvartest "b2f_smoke_br"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@rus_smoke_grenade_c.tga"
+		decoration
+		dvartest "b2f_smoke_ru"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@nebelhandgrenate_c.tga"
+		decoration
+		dvartest "b2f_smoke_de"
+		showDvar { "2" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smoker_c.tga"
+		decoration
+		dvartest "b2f_smoke_us"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smoker_c.tga"
+		decoration
+		dvartest "b2f_smoke_br"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@rus_smoke_grenade_c.tga"
+		decoration
+		dvartest "b2f_smoke_ru"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@nebelkerze_c.tga"
+		decoration
+		dvartest "b2f_smoke_de"
+		showDvar { "3" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X1 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smokey_c.tga"
+		decoration
+		dvartest "b2f_smoke_us"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X2 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@us_m18smokey_c.tga"
+		decoration
+		dvartest "b2f_smoke_br"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X3 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@rus_smoke_grenade_c.tga"
+		decoration
+		dvartest "b2f_smoke_ru"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELNADE_X4 SELNADE_Y4 SELNADE_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"gfx/icons/hud@nebelkerze_c.tga"
+		decoration
+		dvartest "b2f_smoke_de"
+		showDvar { "4" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X1 SELWEAP_Y4 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_smoke_us"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X2 SELWEAP_Y4 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_smoke_br"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X3 SELWEAP_Y4 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_smoke_ru"
+		showDvar { "5" }
+	}
+	itemDef
+	{
+		name			"back2fronts_loadout_gfx"
+		group 			grpControls
+		visible 		1
+		rect			SELWEAP_X4 SELWEAP_Y4 SELWEAP_SIZE
+		origin			OPTIONS_ITEM_ORIGIN
+	 	style			WINDOW_STYLE_SHADER
+		background		"weapon_random"
+		decoration
+		dvartest "b2f_smoke_de"
+		showDvar { "5" }
+	}
+
+	// Back2Fronts ammo refill
+	itemDef
+	{
+		name back2fronts_ammo_refill
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_AMMO_REFILL"
+		rect		B2F_COMBAT6 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_ammo_refill
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_resupply"
+		dvarFloatList { "@MENU_YES" 1 "@MENU_NO" 0 }
+		rect		B2F_COMBAT6 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts friendly fire
+	itemDef
+	{
+		name back2fronts_friendly_fire
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_FRIENDLY_FIRE"
+		rect		B2F_COMBAT7 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_friendly_fire
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_friendly_fire"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0}
+		rect		B2F_COMBAT7 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+			action { play "mouse_click"; }
+	}
+
+	// Back2Fronts scope exit
+	itemDef
+	{
+		name back2fronts_scope_exit
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_SCOPE_EXIT"
+		rect		B2F_COMBAT8 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_scope_exit
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "player_scopeExitOnDamage"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT8 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts shocks
+	itemDef
+	{
+		name back2fronts_shocks
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_EXPLOSION_SHOCKS"
+		rect		B2F_COMBAT9 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_shocks
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_shocks"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT9 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+			action { play "mouse_click"; }
+	}
+
+	// Back2Fronts turret crosshair
+	itemDef
+	{
+		name back2fronts_turret_crosshair
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_TURRET_CROSSHAIR"
+		rect		B2F_COMBAT10 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_turret_crosshair
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_drawTurretCrosshair"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT10 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts enemy crosshair
+	itemDef
+	{
+		name back2fronts_enemy_crosshair
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_ENEMY_CROSSHAIR"
+		rect		B2F_COMBAT11 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_enemy_crosshair
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_crosshairEnemyColor"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT11 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts hit direction
+	itemDef
+	{
+		name back2fronts_hit_direction
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_HIT_DIRECTION"
+		rect		B2F_COMBAT12 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_hit_direction
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_hudDamageIconTime"
+		dvarFloatList { "@B2FMENU_YES" 2000 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT12 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts grenade danger
+	itemDef
+	{
+		name back2fronts_grenade_danger
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "@B2FMENU_ENABLE_GRENADE_DANGER"
+		rect		B2F_COMBAT13 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name back2fronts_grenade_danger
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "cg_hudGrenadeIconMaxRange"
+		dvarFloatList { "@B2FMENU_GRENADE_DANGER_SAFE" 350 "@B2FMENU_DEFAULT" 250 "@B2FMENU_NONE" 0 }
+		rect		B2F_COMBAT13 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+	// zzz_b2f_weapon_fix: silenced weapons on/off (off by default)
+	itemDef
+	{
+		name zzz_b2f_silenced
+		group grpControls
+		type ITEM_TYPE_BUTTON
+		text "Enable Silenced Weapons"
+		rect		B2F_COMBAT14 1 13
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_ITEM_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		decoration
+	}
+	itemDef
+	{
+		name zzz_b2f_silenced
+		group grpControls
+		type ITEM_TYPE_MULTI
+		text " "
+		dvar "b2f_silenced"
+		dvarFloatList { "@B2FMENU_YES" 1 "@B2FMENU_NO" 0 }
+		rect		B2F_COMBAT14 OPTIONS_BIND_SIZE
+		origin OPTIONS_ITEM_ORIGIN
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		textalign	OPTIONS_ITEM_ALIGN
+		textalignx	OPTIONS_BIND_ALIGN_X
+		textaligny	OPTIONS_ITEM_ALIGN_Y
+		textscale	OPTIONS_CONTROL_TXTSCALE
+		style		WINDOW_STYLE_FILLED
+		backcolor	OPTIONS_CONTROL_BACKCOLOR
+		forecolor	OPTIONS_CONTROL_FORECOLOR
+		visible		1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action { play "mouse_click"; }
+	}
+
+	// Back2Fronts - B2F default settings button
+	itemDef
+	{
+		name b2f_defaults_button
+		group grpControls
+		text "@B2FMENU_SET_B2F_DEFAULTS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		rect B2F_RESTORE_SETTINGS 190 13
+//		origin OPTIONS_ITEM_ORIGIN
+		textalign	OPTIONS_ITEM_ALIGN
+		textscale .3
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		forecolor .9 .9 .9 1
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+			hide grpControls;
+			show b2fdefaultspopup;
+		}
+	}
+
+	// Back2Fronts - GAME default settings button
+	itemDef
+	{
+		name game_defaults_button
+		group grpControls
+		text "@B2FMENU_SET_GAME_DEFAULTS"
+		type ITEM_TYPE_BUTTON
+		style WINDOW_STYLE_EMPTY
+		textstyle OPTIONS_ITEM_TEXT_STYLE
+		rect GAME_RESTORE_SETTINGS 190 13
+//		origin OPTIONS_ITEM_ORIGIN
+		textalign	OPTIONS_ITEM_ALIGN
+		textscale .3
+		textalignx OPTIONS_ITEM_ALIGN_X
+		textaligny OPTIONS_ITEM_ALIGN_Y
+		forecolor .9 .9 .9 1
+		visible 1
+		mouseEnter
+		{
+			play "mouse_over";
+		}
+		action
+		{
+			play "mouse_click";
+			hide grpControls;
+			show gamedefaultspopup;
+		}
+	}
+
+	itemDef
+	{
+		name keyBindStatus
+		rect -55 250 360 15
+		textstyle	OPTIONS_ITEM_TEXT_STYLE
+		origin OPTIONS_ITEM_ORIGIN
+		ownerdraw UI_KEYBINDSTATUS
+		text " "
+		style WINDOW_STYLE_FILLED
+//		backcolor OPTIONS_WINDOW_BACKCOLOR
+		forecolor .9 .9 .9 1
+		border 0
+		bordercolor .5 .5 .5 .5
+		textscale .20
+		textalignx 168
+		textalign 1
+		textaligny 12
+		visible 0
+		decoration
+	}
+
+		// Back2Fronts - B2F default settings window
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			type			ITEM_TYPE_TEXT
+			origin			HEADER_ORIGIN
+			forecolor		1 1 1 1
+			text			"@B2FMENU_SET_B2F_DEFAULTS"
+			textfont		UI_FONT_NORMAL
+			textscale		HEADER_SIZE
+			visible			1
+			decoration
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_THIS_WILL_RESTORE_ALL_SETTINGS"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 160 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_TO_THEIR_B2F_VALUE"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 175 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name b2f_defaults_window
+			group b2fdefaultspopup
+			text "@B2FMENU_ARE_YOU_SURE"
+			style 0
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 200 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name		b2f_defaults_window
+			group		b2fdefaultspopup
+			text		"@B2FMENU_YES"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		117.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				exec "exec ui\\b2f_cfg\\b2f_options_default.cfg";
+				hide b2fdefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor yes backcolor UI_BUTTON_BACK_COLOR }
+		}
+		itemDef
+		{
+			name		b2f_defaults_window
+			group		b2fdefaultspopup
+			text		"@B2FMENU_NO"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		217.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				hide b2fdefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor no backcolor UI_BUTTON_BACK_COLOR }
+		}
+
+		// Back2Fronts - GAME default settings window
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			type			ITEM_TYPE_TEXT
+			origin			HEADER_ORIGIN
+			forecolor		1 1 1 1
+			text			"@B2FMENU_SET_GAME_DEFAULTS"
+			textfont		UI_FONT_NORMAL
+			textscale		HEADER_SIZE
+			visible			1
+			decoration
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_THIS_WILL_RESTORE_ALL_SETTINGS"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 160 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_TO_THEIR_GAME_VALUE"
+			style 0
+			textscale .23
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 175 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name game_defaults_window
+			group gamedefaultspopup
+			text "@B2FMENU_ARE_YOU_SURE"
+			style 0
+			textscale .3
+			textstyle ITEM_TEXTSTYLE_SHADOWED
+			rect 185 200 35 10
+			textalign 1
+			textalignx 17
+			textaligny 10
+			decoration
+			forecolor		UI_BUTTON_TEXT_COLOR
+			visible 1
+		}
+		itemDef
+		{
+			name		game_defaults_window
+			group		gamedefaultspopup
+			text		"@B2FMENU_YES"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		117.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				exec "exec ui\\b2f_cfg\\game_options_default.cfg";
+				hide gamedefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor yes backcolor UI_BUTTON_BACK_COLOR }
+		}
+		itemDef
+		{
+			name		game_defaults_window
+			group		gamedefaultspopup
+			text		"@B2FMENU_NO"
+			type		1
+			textscale	.3
+			style		UI_BUTTON_STYLE
+			textfont	UI_FONT_NORMAL
+			textstyle	ITEM_TEXTSTYLE_SHADOWED
+			rect		217.5 225 70 26
+			textalign	1
+			textalignx	35
+			textaligny	18
+			forecolor	UI_BUTTON_TEXT_COLOR
+//			backcolor	UI_BUTTON_BACK_COLOR
+			visible		1
+//			border		UI_BUTTON_BORDER
+//			bordercolor	UI_BUTTON_BORDER_COLOR
+
+			action
+			{
+				play "mouse_click";
+				hide gamedefaultspopup;
+				show grpControls;
+			}
+			mouseEnter { play "mouse_over";  }
+//			mouseExit { setitemcolor no backcolor UI_BUTTON_BACK_COLOR }
+		}
+	}
+}
