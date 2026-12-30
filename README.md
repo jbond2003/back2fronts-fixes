@@ -5,7 +5,7 @@ A fixes addon for the Back2Fronts 1.0 mod for Call of Duty 2 single player.
 ## Requirements
 
 * Call of Duty 2
-* Back2Fronts 1.0
+* Back2Fronts 1.0: https://www.moddb.com/mods/back2fronts-mod
 
 ## Install
 
@@ -14,7 +14,6 @@ A fixes addon for the Back2Fronts 1.0 mod for Call of Duty 2 single player.
 
 To uninstall, delete that file.
 
-If you already have a profile, your old keys stay as they are until you reset your controls to default.
 
 ## Changes
 
@@ -38,10 +37,6 @@ If you already have a profile, your old keys stay as they are until you reset yo
 * Enable Music now controls the main menu music too.
 * Pause menu text no longer overlaps the logo.
 * Multiple fixes/additions that were meant to come with the unreleased 1.1 update.
-
-## Building
-
-An `.iwd` is a normal zip file. Zip the contents of `src` (not the `src` folder itself) and name the result `zzz_b2f_weapon_fix.iwd`. The name matters, because it has to load after the Back2Fronts files.
 
 ## Credits
 
